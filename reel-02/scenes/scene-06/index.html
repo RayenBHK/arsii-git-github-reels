@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 02 — From code to users</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --paper: #edf9f5;
+      --base: #071b1a;
+      --turquoise: #61e0d4;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--base); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 48% 71%, #2563609c, transparent 43%),
+        radial-gradient(ellipse at 8% 24%, #194d479e, transparent 44%),
+        linear-gradient(158deg, #0a2926, var(--base) 53%, #071a19);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d462 1.4px, transparent 1.7px);
+      background-position: 20px 20px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 49% 61%, #000 13%, transparent 66%); opacity: .36;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      display: grid; align-content: center; height: 386px; margin: 0;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .routes { position: absolute; inset: 0; pointer-events: none; }
+    .wire, .track-lit {
+      fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .wire { stroke: #61e0d473; }
+    .track-lit { stroke-width: 4; stroke: var(--turquoise); filter: drop-shadow(0 0 11px #61e0d4a0); }
+    .tap { fill: #0c302d; stroke: #61e0d477; stroke-width: 3; }
+    .packet {
+      fill: var(--turquoise); stroke: #ddfff7; stroke-width: 1.5;
+      filter: drop-shadow(0 0 12px #61e0d4cf);
+    }
+    .packet-code { fill: none; stroke: #153e39; stroke-width: 2.2; stroke-linecap: round; }
+    .stations {
+      position: absolute; top: 875px; left: 92px; width: 843px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+    }
+    .station {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 23px;
+      height: 211px; padding: 17px 10px;
+      background: linear-gradient(115deg, #174741, #0a2c29 85%);
+      border: 2px solid #61e0d479; border-radius: 21px;
+      box-shadow: 0 15px 44px #041917a0;
+    }
+    .icon {
+      display: grid; place-items: center; width: 82px; height: 82px;
+      color: var(--turquoise); background: #61e0d41b; border: 1px solid #61e0d47d; border-radius: 18px;
+    }
+    .station-label {
+      text-align: center; white-space: nowrap; font: 700 33px/1.1 var(--sans); letter-spacing: -.053em;
+    }
+    .next {
+      position: absolute; top: 1210px; left: 92px; right: 145px; padding-top: 30px;
+      display: flex; gap: 22px; align-items: baseline; border-top: 2px solid #61e0d465;
+    }
+    .part { color: var(--turquoise); font: 31px var(--mono); white-space: nowrap; }
+    .next-title { font: 700 43px/1.12 var(--sans); letter-spacing: -.045em; }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="7"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Meet Your Robot, from code to users">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-pull-request" viewBox="0 0 44 44">
+          <path d="M11 14v16m22 0V21a9 9 0 0 0-9-9h-3m5-5-5 5 5 5"/>
+          <circle cx="11" cy="10" r="4"/><circle cx="11" cy="34" r="4"/><circle cx="33" cy="34" r="4"/>
+        </symbol>
+        <symbol id="icon-review" viewBox="0 0 44 44">
+          <path d="M22 5c4 3 9 5 15 6v11c0 8-6 14-15 17C13 36 7 30 7 22V11c6-1 11-3 15-6Z"/>
+          <path d="m14 22 5 5 11-11"/>
+        </symbol>
+        <symbol id="icon-production" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="12" rx="3"/>
+          <rect x="7" y="25" width="30" height="12" rx="3"/>
+          <path d="M13 13h2m-2 18h2m10-18h6m-6 18h6"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GITHUB ACTIONS</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1 class="headline"><span class="line">From code</span><span class="line secondary">to users.</span></h1>
+    </div>
+    <svg class="routes" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+      <path class="wire" d="M224 811H804M224 811V875M514 811V875M804 811V875"/>
+      <path class="track-lit" d="M224 811H804"/>
+      <circle class="tap" cx="224" cy="811" r="9"/><circle class="tap" cx="514" cy="811" r="9"/><circle class="tap" cx="804" cy="811" r="9"/>
+      <g id="change">
+        <rect class="packet" x="-22" y="-15" width="44" height="30" rx="8"/>
+        <path class="packet-code" d="M-6-5l-6 5 6 5M6-5l6 5-6 5M3-7l-6 14"/>
+      </g>
+    </svg>
+    <div class="stations">
+      <div class="station pr">
+        <div class="icon" aria-hidden="true"><svg width="49" height="49" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-pull-request"/></svg></div>
+        <div class="station-label">Pull request</div>
+      </div>
+      <div class="station review">
+        <div class="icon" aria-hidden="true"><svg width="49" height="49" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-review"/></svg></div>
+        <div class="station-label">Review &amp; checks</div>
+      </div>
+      <div class="station production">
+        <div class="icon" aria-hidden="true"><svg width="49" height="49" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-production"/></svg></div>
+        <div class="station-label">Production</div>
+      </div>
+    </div>
+    <div class="next"><div class="part">Part 3</div><div class="next-title">The path to production</div></div>
+    <img class="handoff" src="assets/scene-05-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    const track = document.querySelector(".track-lit");
+    const packet = document.getElementById("change");
+    const pathLength = track.getTotalLength();
+    const travel = { offset: 0 };
+
+    function update() {
+      const point = track.getPointAtLength(travel.offset);
+      track.style.strokeDashoffset = pathLength - travel.offset;
+      packet.setAttribute("transform", "translate(" + point.x + " " + point.y + ")");
+    }
+
+    track.style.strokeDasharray = pathLength;
+    update();
+    gsap.set(".headline .line, .station, .next", { autoAlpha: 0, y: 23 });
+    gsap.set(".routes, #change", { autoAlpha: 0 });
+
+    function activate(selector, index, time) {
+      const marker = document.querySelectorAll(".tap")[index];
+      timeline
+        .to(selector, { borderColor: "#61e0d4", duration: .24 }, time)
+        .to(selector + " .icon", {
+          backgroundColor: "#61e0d4", borderColor: "#61e0d4", color: "#103831", duration: .24
+        }, time)
+        .to(marker, { fill: "#61e0d4", duration: .2 }, time);
+    }
+
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .4, ease: "power2.inOut" }, .06)
+      .to(".headline .line", { autoAlpha: 1, y: 0, duration: .46, stagger: .10, ease: "power3.out" }, .27)
+      .to(".station", { autoAlpha: 1, y: 0, duration: .47, stagger: .12, ease: "power3.out" }, 1.07)
+      .to(".routes", { autoAlpha: 1, duration: .42 }, 1.33)
+      .to(packet, { autoAlpha: 1, duration: .18 }, 1.68)
+      .to(travel, { offset: pathLength / 2, duration: 1.02, ease: "power2.inOut", onUpdate: update }, 1.90)
+      .to(travel, { offset: pathLength, duration: 1.03, ease: "power2.inOut", onUpdate: update }, 3.50)
+      .to(packet, { autoAlpha: 0, duration: .19 }, 4.48)
+      .to(".next", { autoAlpha: 1, y: 0, duration: .55, ease: "power3.out" }, 4.86)
+      .set({}, {}, 7);
+
+    activate(".pr", 0, 1.68);
+    activate(".review", 1, 2.91);
+    activate(".production", 2, 4.53);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

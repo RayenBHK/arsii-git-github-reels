@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 01 — Beyond the Push</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --brand-green: #256360;
+      --brand-turquoise: #61e0d4;
+      --background: #071b1a;
+      --paper: #edf9f5;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 72% 68%, #2563609c, transparent 42%),
+        radial-gradient(ellipse at 15% 30%, #174743a0, transparent 38%),
+        linear-gradient(160deg, #0b2c2a, var(--background) 52%, #071818);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d45c 1.4px, transparent 1.7px);
+      background-position: 18px 22px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 58% 60%, #000 12%, transparent 73%);
+      opacity: .33;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { font: 25px var(--mono); color: var(--muted); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      display: grid; align-items: center; height: 416px;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .headline > div { grid-area: 1 / 1; margin: 0; }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--brand-turquoise); }
+    .question { visibility: hidden; }
+    .terminal {
+      width: 100%; height: 312px; overflow: hidden;
+      border: 2px solid #61e0d46e; border-radius: 25px;
+      background: #091f1e; box-shadow: 0 28px 72px #04151595, inset 0 0 48px #2563601f;
+    }
+    .terminal-top {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 73px; padding: 0 33px; border-bottom: 1px solid #61e0d44b;
+      background: linear-gradient(104deg, #1e5551, #102f2d 83%);
+    }
+    .lights { display: flex; gap: 12px; }
+    .lights span { display: block; width: 12px; height: 12px; border-radius: 50%; background: #61e0d475; }
+    .lights span:first-child { background: var(--brand-turquoise); }
+    .terminal-label { color: #b4dcd6; font: 24px var(--mono); }
+    .terminal-body { padding: 30px 40px; font: 65px/1.25 var(--mono); }
+    .command { display: flex; align-items: center; height: 89px; white-space: pre; }
+    .prompt { margin-right: 25px; color: var(--brand-turquoise); }
+    .cursor { width: 34px; height: 63px; margin-left: 9px; background: var(--brand-turquoise); border-radius: 2px; }
+    .response { margin-top: 14px; font: 27px var(--mono); color: #a4d4cd; }
+    .response b { color: var(--brand-turquoise); padding-right: 6px; font-weight: normal; }
+    .wiring { position: absolute; inset: 0; pointer-events: none; }
+    .route { fill: none; stroke-linecap: round; }
+    .route-base { stroke: #5faba452; stroke-width: 4; }
+    .route-active { stroke: var(--brand-turquoise); stroke-width: 5; filter: drop-shadow(0 0 12px #61e0d4ae); }
+    .socket { fill: #0b2b28; stroke: #61e0d493; stroke-width: 3; }
+    .socket-core { fill: var(--brand-turquoise); }
+    .packet-body { fill: var(--brand-turquoise); stroke: #d1fff5; stroke-width: 2; filter: drop-shadow(0 0 15px #61e0d4a3); }
+    .packet-glyph { fill: none; stroke: #133c38; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .repository {
+      position: absolute; left: 499px; top: 1328px; width: 436px; height: 138px;
+      display: flex; align-items: center; gap: 24px; padding: 0 24px;
+      background: linear-gradient(115deg, #164540, #0c2b29 77%);
+      border: 2px solid #61e0d47c; border-radius: 22px; box-shadow: 0 18px 50px #061817a8;
+    }
+    .repository-icon {
+      width: 76px; height: 76px; display: grid; place-items: center; color: var(--brand-turquoise);
+      border: 1px solid #61e0d473; border-radius: 17px; background: #61e0d419;
+    }
+    .repository-name { font: 700 45px/1.1 var(--sans); letter-spacing: -.045em; }
+    .repository-branch { display: block; margin-top: 5px; color: var(--muted); font: 23px var(--mono); }
+    .check {
+      margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px;
+      color: #0d302b; background: var(--brand-turquoise); border-radius: 50%;
+      box-shadow: 0 0 24px #61e0d44d;
+    }
+    .arrival { position: absolute; left: 692px; top: 1304px; width: 50px; height: 50px;
+      border: 2px solid var(--brand-turquoise); border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="8"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Beyond the Push, scene one">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GIT / GITHUB</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="headline">
+        <div class="setup"><span class="line">You pushed</span><span class="line secondary">your code.</span></div>
+        <div class="question"><span class="line">What happens</span><span class="line secondary">next?</span></div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-top">
+          <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="terminal-label">Terminal</div>
+        </div>
+        <div class="terminal-body">
+          <div class="command"><span class="prompt">$</span><span id="command-text" aria-label="git push"></span><span class="cursor" aria-hidden="true"></span></div>
+          <div class="response"><b>↑</b> main → origin/main</div>
+        </div>
+      </div>
+    </div>
+    <svg class="wiring" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+      <path class="route route-base" d="M326 1038 V1104 C326 1193 404 1220 489 1220 H598 C679 1220 717 1258 717 1329"/>
+      <path class="route route-active" d="M326 1038 V1104 C326 1193 404 1220 489 1220 H598 C679 1220 717 1258 717 1329"/>
+      <circle class="socket" cx="326" cy="1038" r="14"/>
+      <circle class="socket-core" cx="326" cy="1038" r="5"/>
+      <g id="packet">
+        <rect class="packet-body" x="-30" y="-23" width="60" height="46" rx="10"/>
+        <path class="packet-glyph" d="M-11 -6 -17 0 -11 6 M11 -6 17 0 11 6 M3 -8 -3 8"/>
+      </g>
+    </svg>
+    <div class="arrival" aria-hidden="true"></div>
+    <div class="repository">
+      <div class="repository-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.8">
+          <path d="M12 12v18m0-7c10 0 17-3 17-11" stroke-linecap="round"/>
+          <circle cx="12" cy="9" r="4"/><circle cx="12" cy="33" r="4"/><circle cx="29" cy="9" r="4"/>
+        </svg>
+      </div>
+      <div><div class="repository-name">GitHub</div><span class="repository-branch">origin/main</span></div>
+      <div class="check" aria-label="Code received">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    const command = "git push";
+    const commandText = document.getElementById("command-text");
+    const letters = { count: 0 };
+    const route = document.querySelector(".route-active");
+    const packet = document.getElementById("packet");
+    const distance = route.getTotalLength();
+    const transfer = { progress: 0 };
+
+    function positionPacket() {
+      const point = route.getPointAtLength(distance * transfer.progress);
+      packet.setAttribute("transform", `translate(${point.x}, ${point.y})`);
+      route.style.strokeDashoffset = distance * (1 - transfer.progress);
+    }
+
+    route.style.strokeDasharray = distance;
+    positionPacket();
+    gsap.set(".response, .route-base, .route-active, .socket, .socket-core, #packet, .arrival, .repository, .check",
+      { autoAlpha: 0 });
+    timeline
+      .from(".setup .line", { autoAlpha: 0, y: 30, duration: .47, stagger: .10, ease: "power3.out" }, .12)
+      .from(".terminal", { y: 24, duration: .65, ease: "power3.out" }, 0)
+      .to(".cursor", { opacity: .24, duration: .21, repeat: 1, yoyo: true }, .14)
+      .to(letters, {
+        count: command.length, snap: "count", duration: 1.14, ease: "none",
+        onUpdate: () => { commandText.textContent = command.slice(0, letters.count); }
+      }, .63)
+      .to(".cursor", { opacity: .17, duration: .16 }, 1.94)
+      .to(".cursor", { opacity: .94, duration: .16 }, 2.12)
+      .to(".cursor", { opacity: 0, duration: .09 }, 2.38)
+      .to(".terminal", { borderColor: "#61e0d4", duration: .12, repeat: 1, yoyo: true }, 2.40)
+      .to(".response", { autoAlpha: 1, duration: .23 }, 2.55)
+      .to(".route-base, .route-active, .socket, .socket-core", { autoAlpha: 1, duration: .34 }, 2.58)
+      .fromTo(".repository", { autoAlpha: 0, y: 13 }, { autoAlpha: 1, y: 0, duration: .45, ease: "power2.out" }, 2.69)
+      .to("#packet", { autoAlpha: 1, duration: .12 }, 2.79)
+      .to(transfer, { progress: 1, duration: 1.43, ease: "power2.inOut", onUpdate: positionPacket }, 2.82)
+      .to("#packet", { autoAlpha: 0, duration: .11 }, 4.18)
+      .to(".repository", { borderColor: "#61e0d4", duration: .20 }, 4.20)
+      .fromTo(".arrival", { autoAlpha: .8, scale: .4 },
+        { autoAlpha: 0, scale: 2.65, duration: .53, ease: "power2.out", immediateRender: false }, 4.23)
+      .fromTo(".check", { autoAlpha: 0, scale: .68 },
+        { autoAlpha: 1, scale: 1, duration: .34, ease: "back.out(2)" }, 4.24)
+      .to(".setup .line", { autoAlpha: 0, y: -28, duration: .22, stagger: .035, ease: "power2.in" }, 4.32)
+      .set(".question", { visibility: "visible" }, 4.55)
+      .from(".question .line", { autoAlpha: 0, y: 36, duration: .52, stagger: .12, ease: "power3.out" }, 4.55)
+      .to(".route-active", { opacity: .72, duration: 1.15, ease: "power1.inOut" }, 4.59)
+      .to(".socket-core", { opacity: .62, duration: .75, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.42)
+      .set({}, {}, 8);
+
+    // Standalone HTML preview. The HyperFrames player owns the timeline inside a renderer.
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      document.fonts.ready.then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

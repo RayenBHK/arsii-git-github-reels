@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 01 — Meet GitHub Actions</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --green: #256360;
+      --turquoise: #61e0d4;
+      --background: #071b1a;
+      --paper: #edf9f5;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 72% 68%, #2563609c, transparent 42%),
+        radial-gradient(ellipse at 15% 30%, #174743a0, transparent 38%),
+        linear-gradient(160deg, #0b2c2a, var(--background) 52%, #071818);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d45c 1.4px, transparent 1.7px);
+      background-position: 18px 22px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 58% 60%, #000 12%, transparent 73%);
+      opacity: .33;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      height: 416px; display: grid; align-items: center;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .headline > div { grid-area: 1 / 1; }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .diagram { position: absolute; inset: 0; }
+    .spotlight {
+      position: absolute; left: 101px; top: 784px; width: 826px; height: 514px;
+      background: radial-gradient(ellipse, #3987756b, transparent 67%); pointer-events: none;
+    }
+    .links { position: absolute; inset: 0; pointer-events: none; }
+    .wire {
+      fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+      stroke: var(--turquoise); filter: drop-shadow(0 0 11px #61e0d485);
+    }
+    .socket { fill: var(--turquoise); }
+    .card {
+      position: absolute; display: flex; align-items: center;
+      background: linear-gradient(108deg, #174540, #0d2d2b 84%);
+      border: 2px solid #61e0d47d; border-radius: 22px;
+      box-shadow: 0 16px 44px #041c1990;
+    }
+    .push {
+      top: 749px; left: 350px; width: 328px; height: 91px; justify-content: center;
+      font: 39px var(--mono);
+    }
+    .push code { font: inherit; }
+    .push b { color: var(--turquoise); font-weight: 400; margin-right: 16px; }
+    .workflow { top: 937px; left: 289px; width: 450px; height: 133px; padding: 0 27px; gap: 23px; }
+    .workflow-icon, .job-icon {
+      flex: none; display: grid; place-items: center;
+      background: #61e0d418; border: 1px solid #61e0d474; color: var(--turquoise);
+      border-radius: 15px;
+    }
+    .workflow-icon { width: 72px; height: 72px; }
+    .workflow-title { font: 700 47px/1 var(--sans); letter-spacing: -.05em; }
+    .running { color: var(--turquoise); margin-left: auto; }
+    .job { top: 1200px; width: 314px; height: 104px; padding: 0 21px; gap: 18px; }
+    .build { left: 136px; }
+    .test { left: 578px; }
+    .job-icon { width: 57px; height: 57px; border-radius: 13px; }
+    .job-title { font: 700 42px/1 var(--sans); letter-spacing: -.05em; }
+    .next {
+      position: absolute; top: 1410px; left: 92px; right: 145px; padding-top: 30px;
+      display: flex; gap: 20px; align-items: baseline;
+      border-top: 2px solid #61e0d456;
+    }
+    .next-part { color: var(--turquoise); font: 31px var(--mono); white-space: nowrap; }
+    .next-title { font: 700 43px/1.12 var(--sans); letter-spacing: -.045em; }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="8"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Beyond the Push, meet GitHub Actions">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-workflow" viewBox="0 0 44 44">
+          <path d="M22 13v9m-12 8v-8h24v8"/>
+          <rect x="17" y="4" width="10" height="9" rx="2"/>
+          <rect x="5" y="30" width="10" height="9" rx="2"/>
+          <rect x="29" y="30" width="10" height="9" rx="2"/>
+        </symbol>
+        <symbol id="icon-build" viewBox="0 0 44 44">
+          <path d="M22 6 38 15 22 24 6 15ZM6 22l16 9 16-9M6 29l16 9 16-9"/>
+        </symbol>
+        <symbol id="icon-test" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="30" rx="5"/><path d="m14 22 5 5 11-11"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GIT / GITHUB</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="headline">
+        <div class="question"><span class="line">Who runs</span><span class="line secondary">all of this?</span></div>
+        <div class="answer"><span class="line">GitHub</span><span class="line secondary">Actions</span></div>
+      </div>
+    </div>
+    <div class="diagram">
+      <div class="spotlight" aria-hidden="true"></div>
+      <svg class="links" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+        <path class="wire input-wire" d="M514 840V937"/>
+        <path class="wire trunk" d="M514 1070V1134"/>
+        <path class="wire branch-left" d="M514 1134H318Q293 1134 293 1159V1200"/>
+        <path class="wire branch-right" d="M514 1134H710Q735 1134 735 1159V1200"/>
+        <circle class="socket" cx="514" cy="1134" r="7"/>
+      </svg>
+      <div class="card push"><code><b>$</b>git push</code></div>
+      <div class="card workflow">
+        <div class="workflow-icon" aria-hidden="true">
+          <svg width="45" height="45" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-workflow"/></svg>
+        </div>
+        <div class="workflow-title">Workflow</div>
+        <svg class="running" width="25" height="25" viewBox="0 0 25 25" aria-hidden="true">
+          <circle cx="12.5" cy="12.5" r="11" stroke="currentColor" fill="none" opacity=".5"/>
+          <circle cx="12.5" cy="12.5" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="card job build">
+        <div class="job-icon" aria-hidden="true">
+          <svg width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-build"/></svg>
+        </div>
+        <div class="job-title">Build</div>
+      </div>
+      <div class="card job test">
+        <div class="job-icon" aria-hidden="true">
+          <svg width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-test"/></svg>
+        </div>
+        <div class="job-title">Test</div>
+      </div>
+    </div>
+    <div class="next"><div class="next-part">Part 2</div><div class="next-title">Inside a workflow</div></div>
+    <img class="handoff" src="assets/scene-05-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    document.querySelectorAll(".wire").forEach((path) => {
+      const length = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: length, strokeDashoffset: length, autoAlpha: 0 });
+    });
+    gsap.set(".headline .line, .card, .next", { autoAlpha: 0, y: 22 });
+    gsap.set(".socket, .running, .spotlight", { autoAlpha: 0 });
+
+    function draw(selector, start, duration) {
+      timeline.to(selector, { strokeDashoffset: 0, autoAlpha: 1, duration, ease: "power2.inOut" }, start);
+    }
+
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .4, ease: "power2.inOut" }, .08)
+      .to(".question .line", { autoAlpha: 1, y: 0, duration: .48, stagger: .1, ease: "power3.out" }, .31)
+      .to(".push", { autoAlpha: 1, y: 0, duration: .43, ease: "power3.out" }, 1.04)
+      .to(".workflow", { autoAlpha: 1, y: 0, duration: .46, ease: "power3.out" }, 1.62)
+      .to(".running", { autoAlpha: 1, duration: .32 }, 2.20)
+      .to(".spotlight", { autoAlpha: 1, duration: .70 }, 2.23)
+      .to(".workflow", { borderColor: "#61e0d4", duration: .32 }, 2.24)
+      .to(".question .line", { autoAlpha: 0, y: -24, duration: .22, stagger: .04, ease: "power2.in" }, 2.77)
+      .to(".answer .line", { autoAlpha: 1, y: 0, duration: .52, stagger: .10, ease: "power3.out" }, 3.04)
+      .to(".socket", { autoAlpha: 1, duration: .18 }, 3.77)
+      .to(".job", { autoAlpha: 1, y: 0, duration: .46, stagger: .11, ease: "power3.out" }, 4.09)
+      .to(".next", { autoAlpha: 1, y: 0, duration: .59, ease: "power3.out" }, 5.16)
+      .set({}, {}, 8);
+
+    draw(".input-wire", 1.69, .55);
+    draw(".trunk", 3.31, .48);
+    draw(".branch-left", 3.77, .63);
+    draw(".branch-right", 3.83, .67);
+    timeline.to(".running", { opacity: .42, duration: .64, repeat: 1, yoyo: true, ease: "sine.inOut" }, 5.0);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

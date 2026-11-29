@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 01 — The manual routine</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --green: #256360;
+      --turquoise: #61e0d4;
+      --background: #071b1a;
+      --paper: #edf9f5;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 72% 68%, #2563609c, transparent 42%),
+        radial-gradient(ellipse at 15% 30%, #174743a0, transparent 38%),
+        linear-gradient(160deg, #0b2c2a, var(--background) 52%, #071818);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d45c 1.4px, transparent 1.7px);
+      background-position: 18px 22px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 58% 60%, #000 12%, transparent 73%);
+      opacity: .33;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { font: 25px var(--mono); color: var(--muted); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      display: grid; align-items: center; height: 416px;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .headline > div { grid-area: 1 / 1; }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .task-stack { position: relative; display: grid; gap: 18px; }
+    .task-stack::before {
+      content: ""; position: absolute; inset: 30px auto 30px 44px; width: 2px;
+      background: linear-gradient(transparent, #61e0d478 19%, #61e0d478 81%, transparent);
+    }
+    .task {
+      position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr) 49px;
+      align-items: center; column-gap: 25px; height: 141px; padding: 0 28px 0 23px;
+      background: linear-gradient(109deg, #17403d, #0c2827 78%);
+      border: 2px solid #61e0d452; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 12px 36px #03161473;
+    }
+    .sweep {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--turquoise));
+      transform-origin: left center;
+    }
+    .task-icon {
+      width: 74px; height: 74px; display: grid; place-items: center; color: var(--turquoise);
+      background: #61e0d414; border: 1px solid #61e0d464; border-radius: 16px;
+    }
+    .task-title { font: 700 43px/1.08 var(--sans); letter-spacing: -.045em; }
+    .task-command { display: block; margin-top: 7px; color: var(--muted); font: 24px/1.15 var(--mono); }
+    .task-command b { color: var(--turquoise); font-weight: normal; padding-right: 8px; }
+    .task-state {
+      position: relative; display: grid; place-items: center; width: 46px; height: 46px;
+      border: 2px solid #61e0d47a; border-radius: 50%;
+    }
+    .task-check {
+      position: absolute; inset: -2px; display: grid; place-items: center; border-radius: 50%;
+      color: #0e302b; background: var(--turquoise); box-shadow: 0 0 18px #61e0d440;
+    }
+    .repeat-cue { margin-top: 42px; display: flex; align-items: center; gap: 17px; color: var(--turquoise); }
+    .repeat-cue span { font: 28px var(--mono); }
+    .repeat-icon {
+      display: grid; place-items: center; width: 54px; height: 54px;
+      background: #61e0d412; border: 1px solid #61e0d46b; border-radius: 50%;
+    }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="9"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Beyond the Push, the manual routine">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-box" viewBox="0 0 44 44">
+          <path d="M22 5 37 13.5v17L22 39 7 30.5v-17ZM7 13.5 22 22l15-8.5M22 22v17M14.5 9.25l15 8.5"/>
+        </symbol>
+        <symbol id="icon-build" viewBox="0 0 44 44">
+          <path d="M22 6 38 15 22 24 6 15ZM6 22l16 9 16-9M6 29l16 9 16-9"/>
+        </symbol>
+        <symbol id="icon-test" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="30" rx="5"/><path d="m14 22 5 5 11-11"/>
+        </symbol>
+        <symbol id="icon-deploy" viewBox="0 0 44 44">
+          <path d="M22 28V6m-8 8 8-8 8 8M7 28v8h30v-8"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4 10-9"/>
+        </symbol>
+        <symbol id="icon-repeat" viewBox="0 0 32 32">
+          <path d="M7 12a10 10 0 0 1 17-3l3 3m0-6v6h-6M25 20a10 10 0 0 1-17 3l-3-3m0 6v-6h6"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GIT / GITHUB</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="headline">
+        <div class="manual"><span class="line">The manual</span><span class="line secondary">routine.</span></div>
+        <div class="again"><span class="line">Every single</span><span class="line secondary">time.</span></div>
+      </div>
+      <div class="task-stack">
+        <div class="task">
+          <div class="sweep" aria-hidden="true"></div>
+          <div class="task-icon" aria-hidden="true">
+            <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-box"/></svg>
+          </div>
+          <div><div class="task-title">Install dependencies</div><code class="task-command"><b>$</b>npm ci</code></div>
+          <div class="task-state" aria-hidden="true"><div class="task-check">
+            <svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+          </div></div>
+        </div>
+        <div class="task">
+          <div class="sweep" aria-hidden="true"></div>
+          <div class="task-icon" aria-hidden="true">
+            <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-build"/></svg>
+          </div>
+          <div><div class="task-title">Build the app</div><code class="task-command"><b>$</b>npm run build</code></div>
+          <div class="task-state" aria-hidden="true"><div class="task-check">
+            <svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+          </div></div>
+        </div>
+        <div class="task">
+          <div class="sweep" aria-hidden="true"></div>
+          <div class="task-icon" aria-hidden="true">
+            <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-test"/></svg>
+          </div>
+          <div><div class="task-title">Run tests</div><code class="task-command"><b>$</b>npm test</code></div>
+          <div class="task-state" aria-hidden="true"><div class="task-check">
+            <svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+          </div></div>
+        </div>
+        <div class="task">
+          <div class="sweep" aria-hidden="true"></div>
+          <div class="task-icon" aria-hidden="true">
+            <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-deploy"/></svg>
+          </div>
+          <div><div class="task-title">Deploy</div><code class="task-command"><b>$</b>./deploy.sh</code></div>
+          <div class="task-state" aria-hidden="true"><div class="task-check">
+            <svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+          </div></div>
+        </div>
+      </div>
+      <div class="repeat-cue">
+        <div class="repeat-icon" aria-hidden="true">
+          <svg width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-repeat"/></svg>
+        </div>
+        <span>Another push? Start over.</span>
+      </div>
+    </div>
+    <img class="handoff" src="assets/scene-01-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+    const cards = [...document.querySelectorAll(".task")];
+    const entries = [0.76, 1.57, 2.38, 3.19];
+    const completed = [1.72, 2.54, 3.37, 4.30];
+
+    gsap.set(".manual .line, .again .line", { autoAlpha: 0, y: 28 });
+    gsap.set(".task", { autoAlpha: 0, y: 26 });
+    gsap.set(".task-stack", { autoAlpha: 0 });
+    gsap.set(".task-check", { autoAlpha: 0, scale: .7 });
+    gsap.set(".sweep", { scaleX: 0 });
+    gsap.set(".repeat-cue", { autoAlpha: 0, y: 13 });
+
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .43, ease: "power2.inOut" }, .06)
+      .to(".manual .line", { autoAlpha: 1, y: 0, duration: .49, stagger: .08, ease: "power3.out" }, .18)
+      .to(".task-stack", { autoAlpha: 1, duration: .28 }, .71);
+
+    cards.forEach((card, i) => {
+      const sweep = card.querySelector(".sweep");
+      const check = card.querySelector(".task-check");
+      timeline
+        .to(card, { autoAlpha: 1, y: 0, duration: .42, ease: "power3.out" }, entries[i])
+        .to(sweep, { scaleX: 1, duration: completed[i] - entries[i] - .23, ease: "power1.inOut" }, entries[i] + .23)
+        .to(check, { autoAlpha: 1, scale: 1, duration: .3, ease: "back.out(2)" }, completed[i] - .04)
+        .to(sweep, { opacity: .43, duration: .35 }, completed[i]);
+    });
+
+    timeline
+      .to(".manual .line", { autoAlpha: 0, y: -24, duration: .23, stagger: .04, ease: "power2.in" }, 4.70)
+      .to(".again .line", { autoAlpha: 1, y: 0, duration: .5, stagger: .10, ease: "power3.out" }, 4.96)
+      .to(".repeat-cue", { autoAlpha: 1, y: 0, duration: .36, ease: "power2.out" }, 5.30)
+      .to(".repeat-icon svg", { rotation: 180, duration: .55, ease: "power2.inOut" }, 5.64)
+      .to(".task-check", { autoAlpha: 0, scale: .7, duration: .19, stagger: .055, ease: "power2.in" }, 5.82)
+      .to(".sweep", { scaleX: 0, opacity: 1, duration: .25, stagger: .055, ease: "power2.in" }, 5.82)
+      .to(".task", { borderColor: "#61e0d4cc", duration: .19, repeat: 1, yoyo: true, stagger: .25 }, 6.26)
+      .to(".sweep", { scaleX: 1, opacity: .7, duration: .46, stagger: .36, ease: "sine.inOut" }, 6.28)
+      .to(".task-check", { autoAlpha: 1, scale: 1, duration: .24, stagger: .36, ease: "back.out(1.8)" }, 6.69)
+      .set({}, {}, 9);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

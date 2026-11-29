@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 01 — Continuous Integration</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --green: #256360;
+      --turquoise: #61e0d4;
+      --background: #071b1a;
+      --paper: #edf9f5;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 72% 68%, #2563609c, transparent 42%),
+        radial-gradient(ellipse at 15% 30%, #174743a0, transparent 38%),
+        linear-gradient(160deg, #0b2c2a, var(--background) 52%, #071818);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d45c 1.4px, transparent 1.7px);
+      background-position: 18px 22px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 58% 60%, #000 12%, transparent 73%);
+      opacity: .33;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      height: 416px; display: grid; align-items: center;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .headline > div { grid-area: 1 / 1; }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .affirmation {
+      position: absolute; left: 97px; top: 653px; margin: 0;
+      color: var(--muted); font: 30px var(--mono); letter-spacing: -.025em;
+    }
+    .spine { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+    .track { fill: none; stroke: #61e0d467; stroke-width: 3; stroke-linecap: round; }
+    .track-active {
+      stroke: var(--turquoise); stroke-width: 4; filter: drop-shadow(0 0 12px #61e0d46b);
+    }
+    .node { fill: #0b2b28; stroke: #61e0d499; stroke-width: 3; }
+    .node-lit { fill: var(--turquoise); }
+    .packet-body {
+      fill: var(--turquoise); stroke: #d1fff5; stroke-width: 1.5;
+      filter: drop-shadow(0 0 13px #61e0d49a);
+    }
+    .packet-glyph { fill: none; stroke: #143d38; stroke-width: 2.1; stroke-linecap: round; }
+    .stage, .outcome {
+      position: absolute; left: 196px; width: 739px; height: 121px;
+      display: grid; grid-template-columns: 74px minmax(0, 1fr) 49px;
+      align-items: center; column-gap: 25px; padding: 0 28px 0 23px;
+      background: linear-gradient(109deg, #17403d, #0c2827 78%);
+      border: 2px solid #61e0d452; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 12px 36px #03161473;
+    }
+    .install { top: 869px; }
+    .build { top: 1011px; }
+    .test { top: 1153px; }
+    .deploy { left: 92px; top: 1207px; width: 843px; height: 141px; }
+    .stage-icon, .outcome-icon {
+      width: 74px; height: 74px; display: grid; place-items: center; color: var(--turquoise);
+      background: #61e0d414; border: 1px solid #61e0d464; border-radius: 16px;
+    }
+    .stage-title, .outcome-title { font: 700 43px/1.08 var(--sans); letter-spacing: -.045em; }
+    .stage-command { display: block; margin-top: 7px; color: var(--muted); font: 24px/1.15 var(--mono); }
+    .stage-command b { color: var(--turquoise); font-weight: normal; padding-right: 8px; }
+    .stage-state {
+      position: relative; display: grid; place-items: center; width: 46px; height: 46px;
+      border: 2px solid #61e0d47a; border-radius: 50%;
+    }
+    .stage-check {
+      position: absolute; inset: -2px; display: grid; place-items: center; border-radius: 50%;
+      color: #0e302b; background: var(--turquoise); box-shadow: 0 0 18px #61e0d440;
+    }
+    .sweep {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--turquoise));
+      transform-origin: left center;
+    }
+    .trigger {
+      position: absolute; top: 748px; left: 196px; width: 739px; height: 88px;
+      display: flex; align-items: center; gap: 23px; padding: 0 25px;
+      border: 2px solid #61e0d497; border-radius: 18px;
+      background: linear-gradient(100deg, #1c524c, #102f2d 88%);
+    }
+    .trigger-event { color: var(--paper); font: 39px var(--mono); white-space: nowrap; }
+    .trigger-event b { color: var(--turquoise); font-weight: 400; margin-right: 8px; }
+    .trigger-label { margin-left: auto; color: var(--muted); font: 25px var(--mono); text-align: right; }
+    .outcome {
+      top: 1336px; height: 114px; grid-template-columns: 74px 1fr;
+      background: linear-gradient(109deg, #1d524c, #123735 78%);
+      border-color: #61e0d4bd;
+    }
+    .outcome-icon { background: var(--turquoise); color: #103831; border-color: var(--turquoise); }
+    .manual-cue {
+      position: absolute; left: 92px; top: 1390px; display: flex; align-items: center; gap: 17px;
+      color: var(--turquoise); font: 28px var(--mono);
+    }
+    .cue-icon {
+      display: grid; place-items: center; width: 54px; height: 54px;
+      background: #61e0d412; border: 1px solid #61e0d46b; border-radius: 50%;
+    }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="11"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Beyond the Push, continuous integration">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-box" viewBox="0 0 44 44">
+          <path d="M22 5 37 13.5v17L22 39 7 30.5v-17ZM7 13.5 22 22l15-8.5M22 22v17M14.5 9.25l15 8.5"/>
+        </symbol>
+        <symbol id="icon-build" viewBox="0 0 44 44">
+          <path d="M22 6 38 15 22 24 6 15ZM6 22l16 9 16-9M6 29l16 9 16-9"/>
+        </symbol>
+        <symbol id="icon-test" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="30" rx="5"/><path d="m14 22 5 5 11-11"/>
+        </symbol>
+        <symbol id="icon-deploy" viewBox="0 0 44 44">
+          <path d="M22 28V6m-8 8 8-8 8 8M7 28v8h30v-8"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4 10-9"/>
+        </symbol>
+        <symbol id="icon-repeat" viewBox="0 0 32 32">
+          <path d="M7 12a10 10 0 0 1 17-3l3 3m0-6v6h-6M25 20a10 10 0 0 1-17 3l-3-3m0 6v-6h6"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GIT / GITHUB</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="headline">
+        <div class="previous-title"><span class="line">Every single</span><span class="line secondary">time.</span></div>
+        <div class="ci-title"><span class="line">Continuous</span><span class="line secondary">Integration</span></div>
+      </div>
+      <p class="affirmation">Validate changes automatically</p>
+    </div>
+    <svg class="spine" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+      <path class="track" d="M139 792V1393M139 792H196M139 930H196M139 1072H196M139 1214H196M139 1393H196"/>
+      <path class="track track-active" id="travel-track" d="M139 792V1393"/>
+      <path class="track track-active connector" d="M139 792H196"/>
+      <path class="track track-active connector" d="M139 930H196"/>
+      <path class="track track-active connector" d="M139 1072H196"/>
+      <path class="track track-active connector" d="M139 1214H196"/>
+      <path class="track track-active connector" d="M139 1393H196"/>
+      <circle class="node" cx="139" cy="792" r="11"/><circle class="node-lit" cx="139" cy="792" r="5"/>
+      <circle class="node" cx="139" cy="930" r="11"/><circle class="node-lit" cx="139" cy="930" r="5"/>
+      <circle class="node" cx="139" cy="1072" r="11"/><circle class="node-lit" cx="139" cy="1072" r="5"/>
+      <circle class="node" cx="139" cy="1214" r="11"/><circle class="node-lit" cx="139" cy="1214" r="5"/>
+      <circle class="node" cx="139" cy="1393" r="11"/><circle class="node-lit" cx="139" cy="1393" r="5"/>
+      <g id="packet">
+        <rect class="packet-body" x="-23" y="-16" width="46" height="32" rx="8"/>
+        <path class="packet-glyph" d="m-6-5-6 5 6 5m12-10 6 5-6 5m-4-12-4 14"/>
+      </g>
+    </svg>
+    <div class="trigger">
+      <code class="trigger-event"><b>$</b> git push</code>
+      <div class="trigger-label">Workflow triggered</div>
+    </div>
+    <div class="stage install">
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="stage-icon" aria-hidden="true">
+        <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-box"/></svg>
+      </div>
+      <div><div class="stage-title">Install dependencies</div><code class="stage-command"><b>$</b>npm ci</code></div>
+      <div class="stage-state" aria-hidden="true"><div class="stage-check">
+        <svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+      </div></div>
+    </div>
+    <div class="stage build">
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="stage-icon" aria-hidden="true">
+        <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-build"/></svg>
+      </div>
+      <div><div class="stage-title">Build the app</div><code class="stage-command"><b>$</b>npm run build</code></div>
+      <div class="stage-state" aria-hidden="true"><div class="stage-check">
+        <svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+      </div></div>
+    </div>
+    <div class="stage test">
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="stage-icon" aria-hidden="true">
+        <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-test"/></svg>
+      </div>
+      <div><div class="stage-title">Run tests</div><code class="stage-command"><b>$</b>npm test</code></div>
+      <div class="stage-state" aria-hidden="true"><div class="stage-check">
+        <svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+      </div></div>
+    </div>
+    <div class="stage deploy">
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="stage-icon" aria-hidden="true">
+        <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-deploy"/></svg>
+      </div>
+      <div><div class="stage-title">Deploy</div><code class="stage-command"><b>$</b>./deploy.sh</code></div>
+      <div class="stage-state" aria-hidden="true"><div class="stage-check">
+        <svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+      </div></div>
+    </div>
+    <div class="manual-cue">
+      <div class="cue-icon" aria-hidden="true">
+        <svg width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-repeat"/></svg>
+      </div>
+      Another push? Start over.
+    </div>
+    <div class="outcome">
+      <div class="outcome-icon" aria-hidden="true">
+        <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg>
+      </div>
+      <div class="outcome-title">Checks passed</div>
+    </div>
+    <img class="handoff" src="assets/scene-02-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    const stages = [
+      { card: ".install", initialY: -139, nodeY: 930, depart: 2.39, arrive: 2.96, pass: 3.72 },
+      { card: ".build", initialY: -122, nodeY: 1072, depart: 3.86, arrive: 4.44, pass: 5.26 },
+      { card: ".test", initialY: -105, nodeY: 1214, depart: 5.42, arrive: 6.02, pass: 7.16 }
+    ];
+    const nodes = [...document.querySelectorAll(".node-lit")];
+    const connectors = [...document.querySelectorAll(".connector")];
+    const packet = document.getElementById("packet");
+    const travelTrack = document.getElementById("travel-track");
+    const travel = { y: 792 };
+
+    function movePacket() {
+      packet.setAttribute("transform", `translate(139 ${travel.y})`);
+      travelTrack.style.strokeDashoffset = 1393 - travel.y;
+    }
+
+    travelTrack.style.strokeDasharray = 1393 - 792;
+    movePacket();
+    gsap.set(".ci-title .line, .affirmation, .trigger-label", { autoAlpha: 0, y: 19 });
+    gsap.set(".spine, #packet, .node-lit, .connector", { autoAlpha: 0 });
+    gsap.set(".trigger, .outcome", { autoAlpha: 0, x: 20 });
+    gsap.set(".sweep", { opacity: .7 });
+
+    stages.forEach(({ card, initialY }) => {
+      gsap.set(card, { x: -104, y: initialY, width: 843, height: 141 });
+    });
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .32, ease: "power2.inOut" }, .06)
+      .to(".previous-title .line", { autoAlpha: 0, y: -25, duration: .26, stagger: .06, ease: "power2.in" }, .54)
+      .to(".manual-cue", { autoAlpha: 0, y: 15, duration: .28 }, .53)
+      .to(".deploy", { autoAlpha: 0, x: 150, y: 70, duration: .62, ease: "power2.in" }, .57)
+      .to(stages.map(({ card }) => card).join(", "), {
+        x: 0, y: 0, width: 739, height: 121, duration: .66, stagger: .10, ease: "power3.inOut"
+      }, .71)
+      .to(".stage:not(.deploy) .stage-check", { autoAlpha: 0, scale: .72, duration: .23, stagger: .08 }, .88)
+      .to(".stage:not(.deploy) .sweep", { scaleX: 0, opacity: 1, duration: .3, stagger: .08 }, .84)
+      .to(".ci-title .line", { autoAlpha: 1, y: 0, duration: .51, stagger: .10, ease: "power3.out" }, .87)
+      .to(".affirmation", { autoAlpha: 1, y: 0, duration: .43, ease: "power2.out" }, 1.32)
+      .to(".spine", { autoAlpha: 1, duration: .54 }, 1.48)
+      .to(".trigger", { autoAlpha: 1, x: 0, duration: .44, ease: "power3.out" }, 1.54)
+      .to(".trigger", { borderColor: "#61e0d4", duration: .17, repeat: 1, yoyo: true }, 2.02)
+      .to(".trigger-label", { autoAlpha: 1, y: 0, duration: .26 }, 2.10)
+      .to([nodes[0], connectors[0], packet], { autoAlpha: 1, duration: .21 }, 2.13);
+
+    stages.forEach(({ card, nodeY, depart, arrive, pass }, i) => {
+      const element = document.querySelector(card);
+      const sweep = element.querySelector(".sweep");
+      const check = element.querySelector(".stage-check");
+      timeline
+        .to(travel, { y: nodeY, duration: arrive - depart, ease: "power2.inOut", onUpdate: movePacket }, depart)
+        .to([nodes[i + 1], connectors[i + 1]], { autoAlpha: 1, duration: .22 }, arrive)
+        .to(element, { borderColor: "#61e0d4ba", duration: .22 }, arrive)
+        .to(sweep, { scaleX: 1, duration: pass - arrive, ease: "power1.inOut" }, arrive)
+        .to(check, { autoAlpha: 1, scale: 1, duration: .30, ease: "back.out(1.8)" }, pass)
+        .to(sweep, { opacity: .50, duration: .26 }, pass)
+        .to(element, { borderColor: "#61e0d47b", duration: .42 }, pass);
+    });
+
+    timeline
+      .to(travel, { y: 1393, duration: .59, ease: "power2.inOut", onUpdate: movePacket }, 7.34)
+      .to(packet, { autoAlpha: 0, duration: .17 }, 7.87)
+      .to([nodes[4], connectors[4]], { autoAlpha: 1, duration: .20 }, 7.93)
+      .to(".outcome", { autoAlpha: 1, x: 0, duration: .45, ease: "power3.out" }, 7.93)
+      .to(".outcome-icon", { scale: 1.08, duration: .24, repeat: 1, yoyo: true, ease: "sine.inOut" }, 8.17)
+      .set({}, {}, 11);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

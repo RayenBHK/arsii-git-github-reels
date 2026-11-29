@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 01 — Delivery and deployment</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --green: #256360;
+      --turquoise: #61e0d4;
+      --background: #071b1a;
+      --paper: #edf9f5;
+      --muted: #a6c9c4;
+      --approval: #f3ca86;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 72% 68%, #2563609c, transparent 42%),
+        radial-gradient(ellipse at 15% 30%, #174743a0, transparent 38%),
+        linear-gradient(160deg, #0b2c2a, var(--background) 52%, #071818);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d45c 1.4px, transparent 1.7px);
+      background-position: 18px 22px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 58% 60%, #000 12%, transparent 73%);
+      opacity: .33;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      height: 416px; display: grid; align-content: center; margin: 0;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .context {
+      position: absolute; left: 97px; top: 653px; margin: 0;
+      color: var(--muted); font: 30px var(--mono); letter-spacing: -.025em;
+    }
+    .comparison { display: grid; gap: 27px; }
+    .panel {
+      position: relative; height: 312px; overflow: hidden;
+      padding: 24px 35px 0; border: 2px solid #61e0d469; border-radius: 24px;
+      background: linear-gradient(108deg, #16413d, #0b2826 82%);
+      box-shadow: 0 16px 45px #06211e90;
+    }
+    .panel-title { margin: 0; font: 700 47px/1.10 var(--sans); letter-spacing: -.055em; }
+    .panel-copy { margin: 8px 0 0; color: var(--muted); font: 25px/1.15 var(--mono); }
+    .flow { position: absolute; top: 0; left: 0; overflow: visible; }
+    .track, .track-lit { fill: none; stroke-width: 3; stroke-linecap: round; }
+    .track { stroke: #61e0d460; }
+    .track-lit { stroke: var(--turquoise); filter: drop-shadow(0 0 9px #61e0d477); }
+    .packet-shape {
+      fill: var(--turquoise); stroke: #d1fff5; stroke-width: 1.5;
+      filter: drop-shadow(0 0 11px #61e0d4bd);
+    }
+    .packet-glyph { fill: none; stroke: #143d38; stroke-width: 2.0; stroke-linecap: round; }
+    .station {
+      position: absolute; top: 150px; width: 205px; transform: translateX(-50%);
+      display: grid; justify-items: center; gap: 12px; text-align: center;
+    }
+    .ready { left: 111px; }
+    .gate { left: 419px; }
+    .production { left: 727px; }
+    .station-icon {
+      width: 74px; height: 74px; display: grid; place-items: center; border-radius: 19px;
+      color: var(--turquoise); background: #113633; border: 2px solid #61e0d494;
+    }
+    .station-caption { white-space: nowrap; color: var(--paper); font: 25px var(--mono); }
+    .production .station-icon { color: #94c1bc; background: #102c2a; border-color: #61e0d44d; }
+    .production .station-caption { color: var(--muted); }
+    .manual .gate .station-icon { color: var(--approval); background: #342f23; border-color: #f3ca86a8; }
+    .manual .gate .station-caption { color: var(--approval); }
+    .auto .gate .station-icon { color: var(--turquoise); background: #173e39; }
+    .gate-pulse {
+      position: absolute; top: 150px; left: 381px; width: 76px; height: 74px;
+      border: 2px solid var(--approval); border-radius: 20px; pointer-events: none;
+    }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="13"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Beyond the Push, delivery and deployment">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-box" viewBox="0 0 44 44">
+          <path d="M22 5 37 13.5v17L22 39 7 30.5v-17ZM7 13.5 22 22l15-8.5M22 22v17M14.5 9.25l15 8.5"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 44 44">
+          <path d="m11 22 7 7 15-15"/>
+        </symbol>
+        <symbol id="icon-bolt" viewBox="0 0 44 44">
+          <path d="M24 5 10 25h11l-1 14 14-21H23Z"/>
+        </symbol>
+        <symbol id="icon-production" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="12" rx="3"/>
+          <rect x="7" y="25" width="30" height="12" rx="3"/>
+          <path d="M13 13h2m-2 18h2m10-18h6m-6 18h6"/>
+        </symbol>
+        <symbol id="icon-packet" viewBox="-21 -14 42 28">
+          <rect class="packet-shape" x="-20" y="-13" width="40" height="26" rx="7"/>
+          <path class="packet-glyph" d="M-5-4l-6 4 6 4M5-4l6 4-6 4M2-6l-4 12"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GIT / GITHUB</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1 class="headline"><span class="line">Delivery &amp;</span><span class="line secondary">deployment</span></h1>
+      <p class="context">After checks pass</p>
+      <div class="comparison">
+        <article class="panel manual">
+          <h2 class="panel-title">Continuous delivery</h2>
+          <p class="panel-copy">You choose when to release.</p>
+          <svg class="flow" width="839" height="308" viewBox="0 0 839 308" aria-hidden="true">
+            <path class="track" d="M111 187H727"/>
+            <path class="track-lit" d="M111 187H727"/>
+            <g class="packet"><use href="#icon-packet" x="-21" y="-14" width="42" height="28"/></g>
+          </svg>
+          <div class="gate-pulse" aria-hidden="true"></div>
+          <div class="station ready">
+            <div class="station-icon" aria-hidden="true"><svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-box"/></svg></div>
+            <div class="station-caption">Build ready</div>
+          </div>
+          <div class="station gate">
+            <div class="station-icon" aria-hidden="true"><svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg></div>
+            <div class="station-caption">Manual approval</div>
+          </div>
+          <div class="station production">
+            <div class="station-icon" aria-hidden="true"><svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-production"/></svg></div>
+            <div class="station-caption">Production</div>
+          </div>
+        </article>
+        <article class="panel auto">
+          <h2 class="panel-title">Continuous deployment</h2>
+          <p class="panel-copy">Passing changes go live automatically.</p>
+          <svg class="flow" width="839" height="308" viewBox="0 0 839 308" aria-hidden="true">
+            <path class="track" d="M111 187H727"/>
+            <path class="track-lit" d="M111 187H727"/>
+            <g class="packet"><use href="#icon-packet" x="-21" y="-14" width="42" height="28"/></g>
+          </svg>
+          <div class="station ready">
+            <div class="station-icon" aria-hidden="true"><svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-box"/></svg></div>
+            <div class="station-caption">Build ready</div>
+          </div>
+          <div class="station gate">
+            <div class="station-icon" aria-hidden="true"><svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bolt"/></svg></div>
+            <div class="station-caption">Automatic</div>
+          </div>
+          <div class="station production">
+            <div class="station-icon" aria-hidden="true"><svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-production"/></svg></div>
+            <div class="station-caption">Production</div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <img class="handoff" src="assets/scene-04-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    const startX = 111;
+    const endX = 727;
+    function makeFlow(selector) {
+      const panel = document.querySelector(selector);
+      const track = panel.querySelector(".track-lit");
+      const packet = panel.querySelector(".packet");
+      const position = { x: startX };
+      function update() {
+        track.style.strokeDashoffset = endX - position.x;
+        packet.setAttribute("transform", "translate(" + position.x + " 187)");
+      }
+      track.style.strokeDasharray = endX - startX;
+      update();
+      return { position, packet, update };
+    }
+
+    function reachProduction(selector, flow, time) {
+      timeline
+        .to(flow.packet, { autoAlpha: 0, duration: .19 }, time - .09)
+        .to(selector + " .production .station-icon", {
+          color: "#103831", backgroundColor: "#61e0d4", borderColor: "#61e0d4", duration: .29
+        }, time)
+        .to(selector + " .production .station-caption", { color: "#edf9f5", duration: .25 }, time);
+    }
+
+    const manualFlow = makeFlow(".manual");
+    const autoFlow = makeFlow(".auto");
+    gsap.set(".headline .line, .context", { autoAlpha: 0, y: 25 });
+    gsap.set(".panel", { autoAlpha: 0, y: 28 });
+    gsap.set(".packet, .gate-pulse", { autoAlpha: 0 });
+
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .4, ease: "power2.inOut" }, .09)
+      .to(".headline .line", { autoAlpha: 1, y: 0, duration: .52, stagger: .09, ease: "power3.out" }, .34)
+      .to(".context", { autoAlpha: 1, y: 0, duration: .4, ease: "power2.out" }, .80)
+      .to(".manual", { autoAlpha: 1, y: 0, duration: .52, ease: "power3.out" }, 1.13)
+      .to(manualFlow.packet, { autoAlpha: 1, duration: .16 }, 1.66)
+      .to(manualFlow.position, { x: 354, duration: 1.02, ease: "power2.inOut", onUpdate: manualFlow.update }, 1.69)
+      .to(".manual .gate .station-icon", { borderColor: "#f3ca86", duration: .22 }, 2.71)
+      .to(".manual .gate .station-icon", {
+        backgroundColor: "#f3ca86", color: "#302517", duration: .26
+      }, 4.05)
+      .fromTo(".gate-pulse", { autoAlpha: .8, scale: .85 },
+        { autoAlpha: 0, scale: 1.52, duration: .55, ease: "power2.out", immediateRender: false }, 4.06)
+      .to(manualFlow.position, { x: endX, duration: 1.22, ease: "power2.inOut", onUpdate: manualFlow.update }, 4.35)
+      .to(".auto", { autoAlpha: 1, y: 0, duration: .54, ease: "power3.out" }, 5.87)
+      .to(autoFlow.packet, { autoAlpha: 1, duration: .18 }, 6.60)
+      .to(autoFlow.position, { x: endX, duration: 2.05, ease: "sine.inOut", onUpdate: autoFlow.update }, 6.63)
+      .to(".auto .gate .station-icon", {
+        backgroundColor: "#61e0d4", color: "#103831", duration: .20, repeat: 1, yoyo: true
+      }, 7.51);
+
+    reachProduction(".manual", manualFlow, 5.57);
+    reachProduction(".auto", autoFlow, 8.68);
+    timeline.set({}, {}, 13);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

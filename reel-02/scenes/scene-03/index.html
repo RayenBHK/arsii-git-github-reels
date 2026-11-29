@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 02 — Jobs and runners</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --paper: #edf9f5;
+      --base: #071b1a;
+      --green: #256360;
+      --turquoise: #61e0d4;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--base); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 48% 71%, #2563609c, transparent 43%),
+        radial-gradient(ellipse at 8% 24%, #194d479e, transparent 44%),
+        linear-gradient(158deg, #0a2926, var(--base) 53%, #071a19);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d462 1.4px, transparent 1.7px);
+      background-position: 20px 20px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 49% 61%, #000 13%, transparent 66%);
+      opacity: .36;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      display: grid; align-content: center; height: 386px; margin: 0;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .context {
+      position: absolute; left: 97px; top: 650px; margin: 0;
+      color: var(--muted); font: 30px var(--mono); letter-spacing: -.025em;
+    }
+    .paths { position: absolute; inset: 0; pointer-events: none; }
+    .wire {
+      fill: none; stroke: var(--turquoise); stroke-width: 4; stroke-linecap: round;
+      stroke-linejoin: round; filter: drop-shadow(0 0 9px #61e0d48a);
+    }
+    .junction { fill: var(--turquoise); }
+    .workflow, .job {
+      position: absolute; border: 2px solid #61e0d47a; border-radius: 23px;
+      background: linear-gradient(112deg, #174741, #0c302e 85%);
+      box-shadow: 0 15px 45px #051b1990;
+    }
+    .workflow {
+      top: 748px; left: 92px; width: 843px; height: 123px;
+      display: flex; align-items: center; padding: 0 27px; gap: 22px;
+    }
+    .icon {
+      display: grid; place-items: center; flex: none; width: 63px; height: 63px; border-radius: 15px;
+      color: var(--turquoise); background: #61e0d419; border: 1px solid #61e0d474;
+    }
+    .workflow .icon { width: 70px; height: 70px; }
+    .workflow-title, .job-title {
+      margin: 0; font: 700 47px/1.08 var(--sans); letter-spacing: -.055em; white-space: nowrap;
+    }
+    .summary {
+      display: grid; justify-items: end; margin-left: auto; color: var(--turquoise);
+      white-space: nowrap; font: 26px var(--mono);
+    }
+    .summary span, .state span { grid-area: 1 / 1; }
+    .job {
+      top: 1034px; width: 382px; height: 313px; padding: 25px;
+      background: linear-gradient(115deg, #14433e, #092b29 82%);
+    }
+    .build { left: 92px; }
+    .test { left: 553px; }
+    .job-top { display: flex; align-items: center; gap: 17px; }
+    .host {
+      display: flex; align-items: center; gap: 11px; height: 58px; margin-top: 24px; padding: 0 11px;
+      border: 1px solid #61e0d44a; border-radius: 11px;
+      background: #0b2927; color: var(--muted); font: 24px var(--mono); white-space: nowrap;
+    }
+    .host svg { flex: none; color: var(--turquoise); }
+    .status-row { display: flex; align-items: center; justify-content: space-between; margin-top: 23px; }
+    .state { display: grid; color: var(--turquoise); font: 25px var(--mono); }
+    .indicator {
+      display: grid; place-items: center; width: 33px; height: 33px;
+      color: #103831; border: 1px solid #61e0d47c; border-radius: 50%;
+    }
+    .check {
+      display: grid; place-items: center; width: 33px; height: 33px;
+      background: var(--turquoise); border-radius: 50%;
+    }
+    .progress { height: 5px; margin-top: 15px; background: #61e0d437; border-radius: 999px; }
+    .fill {
+      height: 100%; border-radius: inherit; transform-origin: left center;
+      background: linear-gradient(90deg, var(--green), var(--turquoise));
+    }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="12"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Meet Your Robot, jobs and runners">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-workflow" viewBox="0 0 44 44">
+          <path d="M22 13v9m-12 8v-8h24v8"/>
+          <rect x="17" y="4" width="10" height="9" rx="2"/>
+          <rect x="5" y="30" width="10" height="9" rx="2"/>
+          <rect x="29" y="30" width="10" height="9" rx="2"/>
+        </symbol>
+        <symbol id="icon-build" viewBox="0 0 44 44">
+          <path d="M22 6 38 15 22 24 6 15ZM6 22l16 9 16-9M6 29l16 9 16-9"/>
+        </symbol>
+        <symbol id="icon-test" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="30" rx="5"/><path d="m14 22 5 5 11-11"/>
+        </symbol>
+        <symbol id="icon-server" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="12" rx="3"/>
+          <rect x="7" y="25" width="30" height="12" rx="3"/>
+          <path d="M13 13h2m-2 18h2m10-18h6m-6 18h6"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4 10-9"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GITHUB ACTIONS</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1 class="headline"><span class="line">Jobs run</span><span class="line secondary">on runners.</span></h1>
+      <p class="context">Independent jobs can run in parallel</p>
+    </div>
+    <svg class="paths" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+      <path class="wire trunk" d="M514 871V942"/>
+      <path class="wire left" d="M514 942H312Q283 942 283 972V1034"/>
+      <path class="wire right" d="M514 942H715Q744 942 744 972V1034"/>
+      <circle class="junction" cx="514" cy="942" r="7"/>
+    </svg>
+    <div class="workflow">
+      <div class="icon" aria-hidden="true">
+        <svg width="45" height="45" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-workflow"/></svg>
+      </div>
+      <div class="workflow-title">Workflow run</div>
+      <div class="summary"><span class="run-id">Run 3</span><span class="all-passed">2 jobs passed</span></div>
+    </div>
+    <article class="job build">
+      <div class="job-top">
+        <div class="icon" aria-hidden="true"><svg width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-build"/></svg></div>
+        <h2 class="job-title">Build job</h2>
+      </div>
+      <div class="host">
+        <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><use href="#icon-server"/></svg>
+        Hosted runner 1
+      </div>
+      <div class="status-row">
+        <div class="state"><span class="running">Running</span><span class="passed">Passed</span></div>
+        <div class="indicator" aria-hidden="true"><div class="check"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg></div></div>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="fill"></div></div>
+    </article>
+    <article class="job test">
+      <div class="job-top">
+        <div class="icon" aria-hidden="true"><svg width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-test"/></svg></div>
+        <h2 class="job-title">Test job</h2>
+      </div>
+      <div class="host">
+        <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><use href="#icon-server"/></svg>
+        Hosted runner 2
+      </div>
+      <div class="status-row">
+        <div class="state"><span class="running">Running</span><span class="passed">Passed</span></div>
+        <div class="indicator" aria-hidden="true"><div class="check"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg></div></div>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="fill"></div></div>
+    </article>
+    <img class="handoff" src="assets/scene-02-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    document.querySelectorAll(".wire").forEach((path) => {
+      const length = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: length, strokeDashoffset: length, autoAlpha: 0 });
+    });
+    gsap.set(".headline .line, .context, .workflow, .job", { autoAlpha: 0, y: 22 });
+    gsap.set(".junction, .running, .passed, .check, .all-passed", { autoAlpha: 0 });
+    gsap.set(".fill", { scaleX: 0 });
+
+    function draw(selector, start, duration) {
+      timeline.to(selector, { strokeDashoffset: 0, autoAlpha: 1, duration, ease: "power2.inOut" }, start);
+    }
+
+    function runJob(selector, start, finish) {
+      timeline
+        .to(selector + " .host", { color: "#edf9f5", borderColor: "#61e0d48a", duration: .29 }, start)
+        .to(selector + " .running", { autoAlpha: 1, duration: .23 }, start)
+        .to(selector + " .fill", { scaleX: 1, duration: finish - start, ease: "power1.inOut" }, start)
+        .to(selector + " .running", { autoAlpha: 0, duration: .13 }, finish)
+        .to(selector + " .passed", { autoAlpha: 1, duration: .21 }, finish + .14)
+        .to(selector + " .check", { autoAlpha: 1, duration: .23 }, finish + .06);
+    }
+
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .38, ease: "power2.inOut" }, .06)
+      .to(".headline .line", { autoAlpha: 1, y: 0, duration: .48, stagger: .09, ease: "power3.out" }, .28)
+      .to(".context", { autoAlpha: 1, y: 0, duration: .36, ease: "power2.out" }, .82)
+      .to(".workflow", { autoAlpha: 1, y: 0, duration: .49, ease: "power3.out" }, 1.08)
+      .to(".junction", { autoAlpha: 1, duration: .18 }, 2.00)
+      .to(".job", { autoAlpha: 1, y: 0, duration: .48, stagger: .10, ease: "power3.out" }, 2.55);
+    draw(".trunk", 1.56, .45);
+    draw(".left", 2.02, .72);
+    draw(".right", 2.09, .72);
+    runJob(".build", 3.30, 5.94);
+    runJob(".test", 3.43, 7.47);
+
+    timeline
+      .to(".run-id", { autoAlpha: 0, duration: .18 }, 7.76)
+      .to(".all-passed", { autoAlpha: 1, duration: .26 }, 7.97)
+      .to(".workflow", { borderColor: "#61e0d4", duration: .21, repeat: 1, yoyo: true }, 7.97)
+      .set({}, {}, 12);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

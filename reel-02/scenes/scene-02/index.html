@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 02 — Workflow triggers</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --paper: #edf9f5;
+      --base: #071b1a;
+      --turquoise: #61e0d4;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--base); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 48% 71%, #2563609c, transparent 43%),
+        radial-gradient(ellipse at 8% 24%, #194d479e, transparent 44%),
+        linear-gradient(158deg, #0a2926, var(--base) 53%, #071a19);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d462 1.4px, transparent 1.7px);
+      background-position: 20px 20px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 49% 61%, #000 13%, transparent 66%);
+      opacity: .36;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      display: grid; align-content: center; height: 386px; margin: 0;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .context {
+      position: absolute; left: 97px; top: 650px; margin: 0;
+      color: var(--muted); font: 30px var(--mono); letter-spacing: -.025em;
+    }
+    .routes { position: absolute; inset: 0; pointer-events: none; }
+    .wire, .active {
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .wire { stroke: #61e0d459; stroke-width: 3; }
+    .active {
+      stroke: var(--turquoise); stroke-width: 4; filter: drop-shadow(0 0 9px #61e0d480);
+    }
+    .pulse-core { fill: var(--turquoise); filter: drop-shadow(0 0 9px #61e0d4c9); }
+    .pulse-ring { fill: none; stroke: #bafff0; stroke-width: 2; opacity: .75; }
+    .event-list {
+      position: absolute; top: 744px; left: 92px; width: 555px;
+      display: grid; gap: 23px;
+    }
+    .event, .workflow {
+      display: flex; align-items: center; gap: 23px;
+      border: 2px solid #61e0d477; border-radius: 22px;
+      background: linear-gradient(112deg, #164641, #0b2d2b 84%);
+      box-shadow: 0 14px 42px #051b1990;
+    }
+    .event { height: 120px; padding: 0 22px; }
+    .icon {
+      display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 15px;
+      color: var(--turquoise); background: #61e0d418; border: 1px solid #61e0d474;
+    }
+    .event-title {
+      display: block; white-space: nowrap; color: var(--paper); font: 37px/1.1 var(--mono);
+      letter-spacing: -.04em;
+    }
+    .event-detail {
+      display: block; margin-top: 7px; color: var(--muted); font: 700 24px/1.15 var(--sans); letter-spacing: -.025em;
+    }
+    .port {
+      flex: none; margin-left: auto; width: 15px; height: 15px;
+      border: 2px solid #61e0d490; border-radius: 50%;
+    }
+    .workflow {
+      position: absolute; top: 1253px; left: 92px; width: 843px; height: 141px; padding: 0 27px;
+      background: linear-gradient(112deg, #1d534d, #102f2d 82%);
+    }
+    .workflow .icon { width: 73px; height: 73px; }
+    .workflow-title {
+      white-space: nowrap; font: 700 47px/1.1 var(--sans); letter-spacing: -.055em;
+    }
+    .run-counter { margin-left: auto; display: grid; justify-items: end; color: var(--turquoise); font: 26px var(--mono); }
+    .run-counter span { grid-area: 1 / 1; white-space: nowrap; }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="11"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Meet Your Robot, workflow triggers">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-push" viewBox="0 0 44 44">
+          <path d="M22 32V7m-9 9 9-9 9 9M9 28v8h26v-8"/>
+        </symbol>
+        <symbol id="icon-pull-request" viewBox="0 0 44 44">
+          <path d="M11 14v16m22 0V21a9 9 0 0 0-9-9h-3m5-5-5 5 5 5"/>
+          <circle cx="11" cy="10" r="4"/><circle cx="11" cy="34" r="4"/><circle cx="33" cy="34" r="4"/>
+        </symbol>
+        <symbol id="icon-time" viewBox="0 0 44 44">
+          <circle cx="22" cy="22" r="15"/><path d="M22 13v9l6 4"/>
+        </symbol>
+        <symbol id="icon-workflow" viewBox="0 0 44 44">
+          <path d="M22 13v9m-12 8v-8h24v8"/>
+          <rect x="17" y="4" width="10" height="9" rx="2"/>
+          <rect x="5" y="30" width="10" height="9" rx="2"/>
+          <rect x="29" y="30" width="10" height="9" rx="2"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GITHUB ACTIONS</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1 class="headline"><span class="line">Events start</span><span class="line secondary">workflows.</span></h1>
+      <p class="context">Choose what triggers a run</p>
+    </div>
+    <svg class="routes" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+      <path class="wire" d="M647 804H742Q780 804 780 842V1253M647 947H742Q780 947 780 985M647 1090H742Q780 1090 780 1128"/>
+      <path class="active" d="M647 804H742Q780 804 780 842V1253"/>
+      <path class="active" d="M647 947H742Q780 947 780 985V1253"/>
+      <path class="active" d="M647 1090H742Q780 1090 780 1128V1253"/>
+      <g class="pulse"><circle class="pulse-ring" r="13"/><circle class="pulse-core" r="7"/></g>
+      <g class="pulse"><circle class="pulse-ring" r="13"/><circle class="pulse-core" r="7"/></g>
+      <g class="pulse"><circle class="pulse-ring" r="13"/><circle class="pulse-core" r="7"/></g>
+    </svg>
+    <div class="event-list">
+      <div class="event">
+        <div class="icon" aria-hidden="true">
+          <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-push"/></svg>
+        </div>
+        <div><code class="event-title">push</code><span class="event-detail">Push code to the repository</span></div>
+        <span class="port" aria-hidden="true"></span>
+      </div>
+      <div class="event">
+        <div class="icon" aria-hidden="true">
+          <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-pull-request"/></svg>
+        </div>
+        <div><code class="event-title">pull_request</code><span class="event-detail">Open a pull request</span></div>
+        <span class="port" aria-hidden="true"></span>
+      </div>
+      <div class="event">
+        <div class="icon" aria-hidden="true">
+          <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-time"/></svg>
+        </div>
+        <div><code class="event-title">schedule</code><span class="event-detail">Reach a scheduled time</span></div>
+        <span class="port" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="workflow">
+      <div class="icon" aria-hidden="true">
+        <svg width="45" height="45" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-workflow"/></svg>
+      </div>
+      <div class="workflow-title">Workflow run</div>
+      <div class="run-counter"><span>Run 1 started</span><span>Run 2 started</span><span>Run 3 started</span></div>
+    </div>
+    <img class="handoff" src="assets/scene-01-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    const paths = [...document.querySelectorAll(".active")];
+    const pulses = [...document.querySelectorAll(".pulse")];
+    const events = [...document.querySelectorAll(".event")];
+    const counters = [...document.querySelectorAll(".run-counter span")];
+    const dispatches = [
+      { start: 2.14, arrive: 3.31 },
+      { start: 4.20, arrive: 5.36 },
+      { start: 6.22, arrive: 7.31 }
+    ];
+
+    gsap.set(".headline .line, .context, .workflow", { autoAlpha: 0, y: 22 });
+    gsap.set(".event", { autoAlpha: 0, x: -25 });
+    gsap.set(".routes, .active, .pulse, .run-counter span", { autoAlpha: 0 });
+
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .38, ease: "power2.inOut" }, .06)
+      .to(".headline .line", { autoAlpha: 1, y: 0, duration: .5, stagger: .09, ease: "power3.out" }, .28)
+      .to(".context", { autoAlpha: 1, y: 0, duration: .36, ease: "power2.out" }, .82)
+      .to(".event", { autoAlpha: 1, x: 0, duration: .45, stagger: .15, ease: "power3.out" }, 1.03)
+      .to(".routes", { autoAlpha: 1, duration: .39 }, 1.41)
+      .to(".workflow", { autoAlpha: 1, y: 0, duration: .49, ease: "power3.out" }, 1.51);
+
+    dispatches.forEach(({ start, arrive }, index) => {
+      const path = paths[index];
+      const pulse = pulses[index];
+      const event = events[index];
+      const port = event.querySelector(".port");
+      const length = path.getTotalLength();
+      const travel = { progress: 0 };
+      function update() {
+        const offset = travel.progress * length;
+        const point = path.getPointAtLength(offset);
+        path.style.strokeDashoffset = length - offset;
+        pulse.setAttribute("transform", "translate(" + point.x + " " + point.y + ")");
+      }
+      path.style.strokeDasharray = length;
+      update();
+      timeline
+        .to(event, { borderColor: "#61e0d4", duration: .23 }, start)
+        .to(port, { backgroundColor: "#61e0d4", borderColor: "#61e0d4", duration: .23 }, start)
+        .to([path, pulse], { autoAlpha: 1, duration: .18 }, start)
+        .to(travel, { progress: 1, duration: arrive - start, ease: "power1.inOut", onUpdate: update }, start)
+        .to(pulse, { autoAlpha: 0, duration: .13 }, arrive - .025)
+        .to(".workflow", { borderColor: "#61e0d4", duration: .16, repeat: 1, yoyo: true }, arrive)
+        .to(counters[index], { autoAlpha: 1, duration: .23 }, arrive)
+        .to(path, { autoAlpha: 0, duration: .31 }, arrive + .18)
+        .to(event, { borderColor: "#61e0d477", duration: .34 }, arrive + .24);
+      if (index > 0) {
+        timeline.to(counters[index - 1], { autoAlpha: 0, duration: .18 }, start);
+      }
+    });
+    timeline.set({}, {}, 11);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

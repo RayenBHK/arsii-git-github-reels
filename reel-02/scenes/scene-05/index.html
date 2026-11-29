@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 02 — Read the workflow</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --paper: #edf9f5;
+      --base: #071b1a;
+      --turquoise: #61e0d4;
+      --amber: #f3ca86;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--base); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 48% 71%, #2563609c, transparent 43%),
+        radial-gradient(ellipse at 8% 24%, #194d479e, transparent 44%),
+        linear-gradient(158deg, #0a2926, var(--base) 53%, #071a19);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d462 1.4px, transparent 1.7px);
+      background-position: 20px 20px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 49% 61%, #000 13%, transparent 66%); opacity: .36;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      display: grid; align-content: center; height: 359px; margin: 0;
+      font: 700 108px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .editor {
+      position: absolute; top: 690px; left: 92px; width: 843px; overflow: hidden;
+      border: 2px solid #61e0d490; border-radius: 24px;
+      background: #092725; box-shadow: 0 21px 60px #041a199c;
+    }
+    .filebar {
+      display: flex; align-items: center; justify-content: space-between; gap: 15px;
+      height: 73px; padding: 0 24px;
+      border-bottom: 1px solid #61e0d46b; background: linear-gradient(104deg, #215451, #123431 83%);
+    }
+    .filename { display: flex; align-items: center; gap: 13px; white-space: nowrap; font: 28px var(--mono); }
+    .filename svg { flex: none; color: var(--turquoise); }
+    .filetype { color: var(--muted); font: 22px var(--mono); }
+    .code-body { padding: 16px 11px; }
+    .code-row {
+      position: relative; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 11px;
+      height: 42px; padding: 0 11px 0 4px; isolation: isolate;
+    }
+    .row-shade {
+      position: absolute; inset: 1px 0; z-index: -1;
+      background: #61e0d426; border-left: 3px solid var(--turquoise); border-radius: 4px;
+    }
+    .number { padding-right: 6px; color: #8eb6af; text-align: right; font: 21px var(--mono); }
+    .code { color: var(--paper); white-space: pre; font: 32px/1 var(--mono); }
+    .key { color: var(--turquoise); }
+    .key.command, .scalar { color: var(--amber); }
+    .footer {
+      min-height: 73px; padding: 0 25px; border-top: 1px solid #61e0d45c;
+      display: grid; align-items: center; overflow: hidden;
+      background: #102f2d;
+    }
+    .label {
+      grid-area: 1 / 1; display: flex; align-items: baseline; gap: 15px;
+      white-space: nowrap; font: 28px var(--mono);
+    }
+    .label strong { color: var(--turquoise); font: 700 30px/1.1 var(--sans); }
+    .label.recap { gap: 16px; color: var(--paper); }
+    .recap span { color: var(--turquoise); }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="16"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Meet Your Robot, read the workflow">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GITHUB ACTIONS</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1 class="headline"><span class="line">Read the</span><span class="line secondary">workflow.</span></h1>
+    </div>
+    <div class="editor">
+      <div class="filebar">
+        <div class="filename">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h9l5 5v17H7ZM16 3v6h5M11 14h6m-6 5h6"/></svg>
+          .github/workflows/ci.yml
+        </div>
+        <div class="filetype">YAML</div>
+      </div>
+      <div class="code-body" aria-label="Node CI workflow file">
+        <div class="code-row" data-group="metadata"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">1</span><code class="code"><span class="key">name:</span> Node CI</code></div>
+        <div class="code-row" data-group="trigger"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">2</span><code class="code"><span class="key">on:</span> [push, pull_request]</code></div>
+        <div class="code-row" data-group="metadata"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">3</span><code class="code"><span class="key">permissions:</span></code></div>
+        <div class="code-row" data-group="metadata"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">4</span><code class="code">  <span class="key">contents:</span> read</code></div>
+        <div class="code-row" data-group="job"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">5</span><code class="code"><span class="key">jobs:</span></code></div>
+        <div class="code-row" data-group="job"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">6</span><code class="code">  <span class="key">test:</span></code></div>
+        <div class="code-row" data-group="runner"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">7</span><code class="code">    <span class="key">runs-on:</span> ubuntu-latest</code></div>
+        <div class="code-row" data-group="steps"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">8</span><code class="code">    <span class="key">steps:</span></code></div>
+        <div class="code-row" data-group="steps"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">9</span><code class="code">      - <span class="key">uses:</span> actions/checkout@v7</code></div>
+        <div class="code-row" data-group="steps"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">10</span><code class="code">      - <span class="key">uses:</span> actions/setup-node@v7</code></div>
+        <div class="code-row" data-group="steps"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">11</span><code class="code">        <span class="key">with:</span></code></div>
+        <div class="code-row" data-group="steps"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">12</span><code class="code">          <span class="key">node-version:</span><span class="scalar"> '24'</span></code></div>
+        <div class="code-row" data-group="steps"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">13</span><code class="code">      - <span class="key command">run:</span> npm ci</code></div>
+        <div class="code-row" data-group="steps"><span class="row-shade" aria-hidden="true"></span><span class="number" aria-hidden="true">14</span><code class="code">      - <span class="key command">run:</span> npm test</code></div>
+      </div>
+      <div class="footer">
+        <div class="label file-label"><strong>Workflow</strong> Node.js CI</div>
+        <div class="label trigger-label"><strong>Trigger</strong> Push or pull request</div>
+        <div class="label job-label"><strong>Job</strong> The test job</div>
+        <div class="label runner-label"><strong>Runner</strong> Hosted Ubuntu</div>
+        <div class="label steps-label"><strong>Steps</strong> Actions and commands</div>
+        <div class="label recap">Trigger <span>→</span> Job <span>→</span> Runner <span>→</span> Steps</div>
+      </div>
+    </div>
+    <img class="handoff" src="assets/scene-04-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    gsap.set(".line, .editor, .label", { autoAlpha: 0, y: 20 });
+    gsap.set(".row-shade", { autoAlpha: 0 });
+    gsap.set(".code-row", { autoAlpha: 0, x: 12 });
+
+    function showLabel(selector, start) {
+      timeline.to(selector, { autoAlpha: 1, y: 0, duration: .28, ease: "power2.out" }, start);
+    }
+
+    function focus(group, start, end) {
+      const highlights = '[data-group="' + group + '"] .row-shade';
+      const label = "." + group + "-label";
+      showLabel(label, start);
+      timeline
+        .to(highlights, { autoAlpha: 1, duration: .24, stagger: .035 }, start)
+        .to(label, { autoAlpha: 0, y: -8, duration: .19 }, end)
+        .to(highlights, { autoAlpha: 0, duration: .24, stagger: .025 }, end);
+    }
+
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .38, ease: "power2.inOut" }, .06)
+      .to(".headline .line", { autoAlpha: 1, y: 0, duration: .5, stagger: .09, ease: "power3.out" }, .28)
+      .to(".editor", { autoAlpha: 1, y: 0, duration: .54, ease: "power3.out" }, .84)
+      .to(".code-row", { autoAlpha: 1, x: 0, duration: .22, stagger: .046, ease: "power2.out" }, 1.11)
+      .to(".file-label", { autoAlpha: 0, y: -8, duration: .19 }, 2.31);
+
+    showLabel(".file-label", 1.14);
+    focus("trigger", 2.55, 4.56);
+    focus("job", 4.78, 6.68);
+    focus("runner", 6.90, 8.82);
+    focus("steps", 9.04, 13.36);
+    showLabel(".recap", 13.61);
+    timeline.set({}, {}, 16);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 02 — Meet Your Robot</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --paper: #edf9f5;
+      --base: #071b1a;
+      --green: #256360;
+      --turquoise: #61e0d4;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--base); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 48% 71%, #2563609c, transparent 43%),
+        radial-gradient(ellipse at 8% 24%, #194d479e, transparent 44%),
+        linear-gradient(158deg, #0a2926, var(--base) 53%, #071a19);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d462 1.4px, transparent 1.7px);
+      background-position: 20px 20px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 49% 61%, #000 13%, transparent 66%);
+      opacity: .36;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      display: grid; align-content: center; height: 386px; margin: 0;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .link { position: absolute; inset: 0; pointer-events: none; }
+    .flow-track {
+      fill: none; stroke: #61e0d47d; stroke-width: 3; stroke-linecap: round;
+    }
+    .flow-active {
+      stroke: var(--turquoise); stroke-width: 4;
+      filter: drop-shadow(0 0 10px #61e0d499);
+    }
+    .packet-shape {
+      fill: var(--turquoise); stroke: #d1fff5; stroke-width: 1.5;
+      filter: drop-shadow(0 0 13px #61e0d4bd);
+    }
+    .packet-mark { fill: none; stroke: #143d38; stroke-width: 2.2; stroke-linecap: round; }
+    .device { position: absolute; top: 724px; left: 126px; width: 776px; height: 316px; }
+    .screen {
+      position: absolute; top: 0; left: 59px; width: 658px; height: 273px;
+      padding: 19px; border-radius: 30px 30px 16px 16px;
+      border: 2px solid #61e0d4a3; background: linear-gradient(142deg, #1f514d, #081e1e 82%);
+      box-shadow: inset 0 0 0 2px #39746d68, 0 21px 70px #06191891;
+      transform-origin: center bottom;
+    }
+    .display {
+      width: 100%; height: 100%; overflow: hidden; border-radius: 15px;
+      border: 1px solid #61e0d44a; background: #081e1e;
+    }
+    .screen-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 57px; padding: 0 24px;
+      background: linear-gradient(110deg, #225451, #123431 85%);
+      border-bottom: 1px solid #61e0d45a; color: var(--muted); font: 23px var(--mono);
+    }
+    .screen-dots { display: flex; gap: 9px; }
+    .screen-dots i { width: 8px; height: 8px; border-radius: 50%; background: #61e0d48c; }
+    .screen-dots i:first-child { background: var(--turquoise); }
+    .command {
+      display: flex; align-items: center; gap: 19px;
+      padding: 32px 28px 0; font: 60px/1.2 var(--mono); white-space: nowrap;
+    }
+    .prompt { color: var(--turquoise); }
+    .cursor { width: 29px; height: 55px; background: var(--turquoise); border-radius: 2px; }
+    .chassis {
+      position: absolute; top: 268px; left: 0; width: 776px; height: 36px;
+      background: linear-gradient(#407671, #2a524e 43%, #143430 79%);
+      border: 2px solid #8abcb68a; border-radius: 5px 5px 24px 24px;
+      clip-path: polygon(7.6% 0, 92.4% 0, 100% 49%, 100% 100%, 0 100%, 0 49%);
+      box-shadow: inset 0 7px 0 #9dd3cb36, 0 10px 36px #041716a0;
+    }
+    .chassis::before {
+      content: ""; position: absolute; top: 1px; left: 329px; width: 114px; height: 9px;
+      border-radius: 0 0 9px 9px; background: #071f1e83;
+    }
+    .device-light {
+      position: absolute; top: 283px; right: 73px; width: 9px; height: 9px;
+      background: var(--turquoise); border-radius: 50%; box-shadow: 0 0 20px #61e0d4bb;
+    }
+    .off-label {
+      position: absolute; top: 319px; right: 14px;
+      display: flex; gap: 8px; align-items: center; color: var(--muted); font: 23px var(--mono);
+    }
+    .runner {
+      position: absolute; top: 1138px; left: 92px; width: 843px; height: 334px;
+      padding: 28px 30px 32px; border: 2px solid #61e0d476; border-radius: 24px;
+      background: linear-gradient(113deg, #164641, #0a2b29 82%);
+      box-shadow: 0 22px 60px #061c1b9c;
+    }
+    .runner-head { display: flex; align-items: center; gap: 20px; }
+    .runner-icon {
+      width: 70px; height: 70px; flex: none; display: grid; place-items: center;
+      color: var(--turquoise); background: #61e0d418; border: 1px solid #61e0d474; border-radius: 16px;
+    }
+    .runner-title { font: 700 43px/1.12 var(--sans); letter-spacing: -.052em; white-space: nowrap; }
+    .runner-status {
+      display: grid; align-items: center; justify-items: end; margin-left: auto;
+      color: var(--turquoise); font: 24px var(--mono);
+    }
+    .runner-status span { grid-area: 1 / 1; white-space: nowrap; }
+    .steps { display: grid; gap: 15px; margin-top: 27px; }
+    .step {
+      display: grid; grid-template-columns: 119px 1fr 38px; align-items: center; gap: 21px;
+      height: 70px; padding: 0 16px; border: 1px solid #61e0d458;
+      border-radius: 13px; background: #071d1d8a;
+    }
+    .step-name { font: 700 33px/1 var(--sans); letter-spacing: -.04em; }
+    .step-bar { height: 5px; overflow: hidden; border-radius: 999px; background: #61e0d434; }
+    .step-fill {
+      height: 100%; transform-origin: left center; border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--turquoise));
+    }
+    .step-indicator {
+      display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%;
+      border: 1px solid #61e0d471; color: #0d342e;
+    }
+    .step-check {
+      display: grid; place-items: center; width: 35px; height: 35px;
+      background: var(--turquoise); border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="9"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Meet Your Robot, workflow on">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-server" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="12" rx="3"/>
+          <rect x="7" y="25" width="30" height="12" rx="3"/>
+          <path d="M13 13h2m-2 18h2m10-18h6m-6 18h6"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4 10-9"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GITHUB ACTIONS</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1 class="headline"><span class="line">Laptop off.</span><span class="line secondary">Workflow on.</span></h1>
+    </div>
+    <svg class="link" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+      <path class="flow-track" d="M514 1025V1138"/>
+      <path class="flow-track flow-active" d="M514 1025V1138"/>
+      <g id="packet">
+        <rect class="packet-shape" x="-23" y="-16" width="46" height="32" rx="8"/>
+        <path class="packet-mark" d="M-6-5l-6 5 6 5M6-5l6 5-6 5M3-7l-6 14"/>
+      </g>
+    </svg>
+    <div class="device">
+      <div class="screen">
+        <div class="display">
+          <div class="screen-bar"><div class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></div>Terminal</div>
+          <div class="command"><span class="prompt">$</span><span id="command-text" aria-label="git push"></span><span class="cursor" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="chassis" aria-hidden="true"></div>
+      <div class="device-light" aria-hidden="true"></div>
+      <div class="off-label">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8m-4.9-5a8 8 0 1 0 9.8 0"/></svg>
+        Off
+      </div>
+    </div>
+    <div class="runner">
+      <div class="runner-head">
+        <div class="runner-icon" aria-hidden="true">
+          <svg width="43" height="43" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-server"/></svg>
+        </div>
+        <div class="runner-title">GitHub-hosted runner</div>
+        <div class="runner-status"><span class="status-running">Running</span><span class="status-complete">Complete</span></div>
+      </div>
+      <div class="steps">
+        <div class="step build">
+          <div class="step-name">Build</div><div class="step-bar" aria-hidden="true"><div class="step-fill"></div></div>
+          <div class="step-indicator" aria-hidden="true"><div class="step-check"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg></div></div>
+        </div>
+        <div class="step test">
+          <div class="step-name">Test</div><div class="step-bar" aria-hidden="true"><div class="step-fill"></div></div>
+          <div class="step-indicator" aria-hidden="true"><div class="step-check"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    const command = "git push";
+    const commandText = document.getElementById("command-text");
+    const typed = { characters: 0 };
+    const path = document.querySelector(".flow-active");
+    const packet = document.getElementById("packet");
+    const distance = path.getTotalLength();
+    const transfer = { progress: 0 };
+    function movePacket() {
+      const offset = distance * transfer.progress;
+      const point = path.getPointAtLength(offset);
+      path.style.strokeDashoffset = distance - offset;
+      packet.setAttribute("transform", "translate(" + point.x + " " + point.y + ")");
+    }
+    path.style.strokeDasharray = distance;
+    movePacket();
+
+    gsap.set(".headline .line, .device, .runner, .off-label", { autoAlpha: 0, y: 22 });
+    gsap.set("#packet, .flow-track, .runner-status span, .step-check", { autoAlpha: 0 });
+    gsap.set(".step-fill", { scaleX: 0 });
+
+    function runStep(selector, start, done) {
+      timeline
+        .to(selector, { borderColor: "#61e0d4b5", duration: .24 }, start)
+        .to(selector + " .step-fill", { scaleX: 1, duration: done - start, ease: "power1.inOut" }, start)
+        .to(selector + " .step-check", { autoAlpha: 1, duration: .24 }, done)
+        .to(selector, { borderColor: "#61e0d46e", duration: .32 }, done);
+    }
+
+    timeline
+      .to(".headline .line:first-child", { autoAlpha: 1, y: 0, duration: .46, ease: "power3.out" }, .08)
+      .to(".device", { autoAlpha: 1, y: 0, duration: .53, ease: "power3.out" }, .18)
+      .to(typed, {
+        characters: command.length, snap: "characters", duration: .91, ease: "none",
+        onUpdate: () => { commandText.textContent = command.slice(0, typed.characters); }
+      }, .40)
+      .to(".runner", { autoAlpha: 1, y: 0, duration: .52, ease: "power3.out" }, 1.10)
+      .to(".cursor", { autoAlpha: 0, duration: .11 }, 1.51)
+      .to(".screen", { borderColor: "#61e0d4", duration: .15, repeat: 1, yoyo: true }, 1.51)
+      .to(".flow-track", { autoAlpha: 1, duration: .27 }, 1.63)
+      .to(packet, { autoAlpha: 1, duration: .17 }, 1.66)
+      .to(transfer, { progress: 1, duration: .79, ease: "power2.inOut", onUpdate: movePacket }, 1.70)
+      .to(packet, { autoAlpha: 0, duration: .18 }, 2.42)
+      .to(".runner", { borderColor: "#61e0d4", duration: .21 }, 2.50)
+      .to(".status-running", { autoAlpha: 1, duration: .27 }, 2.51)
+      .to(".display, .device-light", { autoAlpha: 0, duration: .23, ease: "power2.in" }, 3.08)
+      .to(".screen", { scaleY: .09, borderColor: "#699690", duration: .68, ease: "power2.inOut" }, 3.12)
+      .to(".flow-track", { autoAlpha: 0, duration: .55 }, 3.23)
+      .to(".headline .secondary", { autoAlpha: 1, y: 0, duration: .51, ease: "power3.out" }, 3.51)
+      .to(".off-label", { autoAlpha: 1, y: 0, duration: .29, ease: "power2.out" }, 3.80);
+
+    runStep(".build", 2.68, 4.55);
+    runStep(".test", 4.72, 6.62);
+    timeline
+      .to(".status-running", { autoAlpha: 0, duration: .15 }, 6.73)
+      .to(".status-complete", { autoAlpha: 1, duration: .24 }, 6.89)
+      .set({}, {}, 9);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      document.fonts.ready.then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

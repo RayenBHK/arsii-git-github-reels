@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 02 — Steps and actions</title>
+  <style>
+    @font-face { font-family: Reel Sans; src: url("../../../assets/NotoSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: Reel Mono; src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf"); }
+    :root {
+      --paper: #edf9f5;
+      --base: #071b1a;
+      --green: #256360;
+      --turquoise: #61e0d4;
+      --amber: #f3ca86;
+      --muted: #a6c9c4;
+      --mono: "Reel Mono", monospace;
+      --sans: "Reel Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--base); color: var(--paper); font-family: var(--sans); }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+    .atmosphere {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 48% 71%, #2563609c, transparent 43%),
+        radial-gradient(ellipse at 8% 24%, #194d479e, transparent 44%),
+        linear-gradient(158deg, #0a2926, var(--base) 53%, #071a19);
+    }
+    .atmosphere::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #61e0d462 1.4px, transparent 1.7px);
+      background-position: 20px 20px; background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 49% 61%, #000 13%, transparent 66%);
+      opacity: .36;
+    }
+    .layout { position: absolute; inset: 0; padding: 205px 145px 0 92px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      background: var(--paper); padding: 10px 19px; width: 171px; height: 70px;
+      display: grid; place-items: center; border-radius: 9px;
+    }
+    .brand img { display: block; width: 132px; height: auto; }
+    .series { color: var(--muted); font: 25px var(--mono); letter-spacing: .075em; }
+    .rule { height: 2px; margin-top: 37px; background: linear-gradient(90deg, #61e0d47a, #61e0d417); }
+    .headline {
+      display: grid; align-content: center; height: 386px; margin: 0;
+      font: 700 112px/.98 var(--sans); letter-spacing: -.077em;
+    }
+    .line { display: block; white-space: nowrap; }
+    .line.secondary { margin-top: 13px; color: var(--turquoise); }
+    .context {
+      position: absolute; left: 97px; top: 650px; margin: 0;
+      color: var(--muted); font: 30px var(--mono); letter-spacing: -.025em;
+    }
+    .job {
+      position: absolute; top: 746px; left: 92px; width: 843px; height: 612px; padding: 28px 26px 29px;
+      border: 2px solid #61e0d48a; border-radius: 26px; transform-origin: center top;
+      background: linear-gradient(111deg, #164741, #0b2b29 85%);
+      box-shadow: 0 18px 65px #051b199e;
+    }
+    .job-header { display: flex; align-items: center; gap: 19px; }
+    .icon {
+      display: grid; place-items: center; flex: none; width: 67px; height: 67px; border-radius: 15px;
+      color: var(--turquoise); background: #61e0d418; border: 1px solid #61e0d474;
+    }
+    .job-title { margin: 0; font: 700 48px/1.1 var(--sans); letter-spacing: -.055em; white-space: nowrap; }
+    .host {
+      display: flex; align-items: center; gap: 10px; margin-left: auto; padding: 12px 15px;
+      border: 1px solid #61e0d46b; border-radius: 11px;
+      background: #0b2927; color: var(--muted); font: 24px var(--mono); white-space: nowrap;
+    }
+    .host svg { flex: none; color: var(--turquoise); }
+    .steps { position: relative; display: grid; gap: 17px; padding-left: 31px; margin-top: 28px; }
+    .spine {
+      position: absolute; left: 7px; top: 68px; bottom: 68px; width: 2px;
+      background: #61e0d46e;
+    }
+    .step {
+      position: relative; height: 138px; padding: 19px 27px 17px;
+      border: 2px solid #61e0d45f; border-radius: 17px; background: #0a2725;
+    }
+    .step-labels { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; }
+    .step-label { font: 700 34px/1.1 var(--sans); letter-spacing: -.045em; }
+    .step-kind { color: var(--muted); font: 23px var(--mono); white-space: nowrap; }
+    .step-code { display: block; margin-top: 15px; font: 32px/1 var(--mono); white-space: nowrap; }
+    .action .verb { color: var(--turquoise); }
+    .command .verb { color: var(--amber); }
+    .step-progress {
+      position: absolute; left: 26px; right: 26px; bottom: 10px; height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--turquoise)); border-radius: 4px;
+      transform-origin: left;
+    }
+    .station {
+      position: absolute; left: -37px; top: 55px; width: 22px; height: 22px;
+      display: grid; place-items: center;
+      border: 2px solid #61e0d4a5; border-radius: 50%; background: #0b2b28;
+    }
+    .complete {
+      display: grid; place-items: center; width: 23px; height: 23px;
+      background: var(--turquoise); color: #103831; border-radius: 50%;
+    }
+    .handoff { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="12"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Meet Your Robot, steps and reusable actions">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-test" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="30" rx="5"/><path d="m14 22 5 5 11-11"/>
+        </symbol>
+        <symbol id="icon-server" viewBox="0 0 44 44">
+          <rect x="7" y="7" width="30" height="12" rx="3"/>
+          <rect x="7" y="25" width="30" height="12" rx="3"/>
+          <path d="M13 13h2m-2 18h2m10-18h6m-6 18h6"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4 10-9"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="layout">
+      <div class="masthead">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GITHUB ACTIONS</div>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1 class="headline"><span class="line">Inside</span><span class="line secondary">a job.</span></h1>
+      <p class="context">This job runs its steps in order</p>
+    </div>
+    <section class="job" aria-label="Test job steps">
+      <div class="job-header">
+        <div class="icon" aria-hidden="true"><svg width="41" height="41" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-test"/></svg></div>
+        <h2 class="job-title">Test job</h2>
+        <div class="host">
+          <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><use href="#icon-server"/></svg>
+          Hosted runner 2
+        </div>
+      </div>
+      <div class="steps">
+        <div class="spine" aria-hidden="true"></div>
+        <div class="step action">
+          <div class="station" aria-hidden="true"><div class="complete"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg></div></div>
+          <div class="step-labels"><span class="step-label">Check out code</span><span class="step-kind">Reusable action</span></div>
+          <code class="step-code"><span class="verb">uses:</span> actions/checkout@v7</code>
+          <div class="step-progress" aria-hidden="true"></div>
+        </div>
+        <div class="step command install">
+          <div class="station" aria-hidden="true"><div class="complete"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg></div></div>
+          <div class="step-labels"><span class="step-label">Install dependencies</span><span class="step-kind">Shell command</span></div>
+          <code class="step-code"><span class="verb">run:</span> npm ci</code>
+          <div class="step-progress" aria-hidden="true"></div>
+        </div>
+        <div class="step command tests">
+          <div class="station" aria-hidden="true"><div class="complete"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check"/></svg></div></div>
+          <div class="step-labels"><span class="step-label">Run tests</span><span class="step-kind">Shell command</span></div>
+          <code class="step-code"><span class="verb">run:</span> npm test</code>
+          <div class="step-progress" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <img class="handoff" src="assets/scene-03-end.png" alt="" aria-hidden="true">
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    gsap.set(".headline .line, .context", { autoAlpha: 0, y: 22 });
+    gsap.set(".job", { autoAlpha: 0, x: 167, y: 106, scale: .64 });
+    gsap.set(".spine, .complete", { autoAlpha: 0 });
+    gsap.set(".step", { autoAlpha: 0, x: 18 });
+    gsap.set(".step-progress", { scaleX: 0 });
+
+    function runStep(selector, start, done, kindColor) {
+      timeline
+        .to(selector, { borderColor: kindColor, duration: .25 }, start)
+        .to(selector + " .step-kind", { color: kindColor, duration: .25 }, start)
+        .to(selector + " .step-progress", { scaleX: 1, duration: done - start, ease: "power1.inOut" }, start)
+        .to(selector + " .complete", { autoAlpha: 1, duration: .23, ease: "power2.out" }, done)
+        .to(selector + " .step-progress", { opacity: .48, duration: .34 }, done)
+        .to(selector, { borderColor: "#61e0d481", duration: .36 }, done);
+    }
+
+    timeline
+      .to(".handoff", { autoAlpha: 0, duration: .39, ease: "power2.inOut" }, .06)
+      .to(".headline .line", { autoAlpha: 1, y: 0, duration: .51, stagger: .09, ease: "power3.out" }, .28)
+      .to(".context", { autoAlpha: 1, y: 0, duration: .4, ease: "power2.out" }, .88)
+      .to(".job", { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: .77, ease: "power3.out" }, .87)
+      .to(".step", { autoAlpha: 1, x: 0, duration: .45, stagger: .19, ease: "power3.out" }, 1.51)
+      .to(".spine", { autoAlpha: 1, duration: .38 }, 1.94);
+
+    runStep(".action", 2.55, 4.19, "#61e0d4");
+    runStep(".install", 4.50, 6.30, "#f3ca86");
+    runStep(".tests", 6.61, 8.42, "#f3ca86");
+    timeline
+      .to(".job", { borderColor: "#61e0d4", duration: .22, repeat: 1, yoyo: true }, 8.76)
+      .set({}, {}, 12);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      Promise.all([document.fonts.ready, document.querySelector(".handoff").decode()])
+        .then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>

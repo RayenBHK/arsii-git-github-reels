@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSII Reel 03 — Staging and smoke tests</title>
+  <style>
+@font-face {
+  font-family: Reel Sans;
+  src: url("../../../assets/NotoSans-Bold.ttf");
+  font-weight: 700;
+}
+@font-face {
+  font-family: Reel Mono;
+  src: url("../../../assets/JetBrainsMonoNerdFontMono-Regular.ttf");
+}
+:root {
+  --brand: #256360;
+  --mint: #61e0d4;
+  --paper: #edf9f5;
+  --ink: #071b1a;
+  --muted: #a6c9c4;
+  --line: #61e0d46f;
+  --amber: #f3ca86;
+  --red: #ff8d8a;
+  --sans: "Reel Sans", sans-serif;
+  --mono: "Reel Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); }
+#main { width: 1080px; height: 1920px; position: relative; overflow: hidden; isolation: isolate; }
+.background {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 74% 66%, #256360a4, transparent 46%),
+    radial-gradient(ellipse at 13% 26%, #1a514b8e, transparent 40%),
+    linear-gradient(156deg, #0b2c29, var(--ink) 51%, #071817);
+}
+.background::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle, #61e0d459 1px, transparent 1.5px) 12px 21px / 37px 37px;
+  mask-image: radial-gradient(ellipse at 58% 59%, #000 11%, transparent 71%);
+  opacity: .40;
+}
+.masthead { position: absolute; top: 199px; left: 92px; right: 145px; }
+.mast-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand {
+  width: 171px; height: 70px; display: grid; place-items: center;
+  background: var(--paper); border-radius: 9px;
+}
+.brand img { width: 132px; height: auto; display: block; }
+.series { color: var(--muted); font: 24px var(--mono); letter-spacing: .07em; white-space: nowrap; }
+.mast-rule { margin-top: 37px; height: 2px; background: linear-gradient(90deg, #61e0d488, #61e0d415); }
+.headline {
+  position: absolute; top: 390px; left: 92px; right: 145px; margin: 0;
+  font: 700 107px/1.02 var(--sans); letter-spacing: -.076em;
+}
+.headline span { display: block; white-space: nowrap; }
+.headline .accent { color: var(--mint); margin-top: 6px; }
+.visual { position: absolute; top: 708px; left: 92px; width: 843px; }
+.card {
+  border: 2px solid var(--line); border-radius: 23px;
+  background: linear-gradient(115deg, #184641, #0b2d2a 86%);
+  box-shadow: 0 16px 52px #041917a0;
+}
+.title { margin: 0; font: 700 44px/1.12 var(--sans); letter-spacing: -.056em; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.mint { color: var(--mint); }
+.flag {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 39px; padding: 0 12px; border-radius: 8px; border: 1px solid #61e0d46a;
+  color: var(--mint); background: #61e0d414; font: 22px var(--mono); white-space: nowrap;
+}
+.icon {
+  display: grid; flex: none; place-items: center; width: 67px; height: 67px;
+  color: var(--mint); border: 1px solid #61e0d474; border-radius: 15px; background: #61e0d418;
+}
+.card-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.card-name { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.padded { padding: 27px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 47px; padding: 0 14px;
+  border: 1px solid #61e0d464; border-radius: 9px; color: var(--paper);
+  background: #091f1d; font: 25px var(--mono); white-space: nowrap;
+}
+.swap { display: grid; }
+.swap > span { grid-area: 1 / 1; }
+.right { justify-items: end; }
+.caption-slot { position: absolute; top: 1482px; left: 92px; right: 145px; display: grid; justify-items: center; }
+.caption {
+  grid-area: 1 / 1; padding: 13px 21px 15px; text-align: center;
+  color: #f3fbf8; background: #061a19ed; border: 1px solid #61e0d455; border-radius: 15px;
+  font: 700 40px/1.25 var(--sans); letter-spacing: -.025em; white-space: pre-line;
+}
+.progress { height: 5px; border-radius: 99px; overflow: hidden; background: #61e0d438; }
+.progress > i {
+  display: block; height: 100%; transform-origin: left; border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand), var(--mint));
+}
+.short-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 64px; padding: 0 14px; border: 1px solid #61e0d442;
+  border-radius: 11px; background: #081f1e9c;
+  font: 700 29px/1 var(--sans); letter-spacing: -.035em;
+}
+.checkmark {
+  display: grid; place-items: center; flex: none; width: 35px; height: 35px;
+  border-radius: 50%; color: #123831; background: var(--mint);
+}
+.route { fill: none; stroke: var(--mint); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.rail-icon { width: 58px; height: 58px; }
+.change-packet { fill: var(--mint); stroke: #d6fff3; stroke-width: 1.4; }
+.packet-glyph { fill: none; stroke: #18443d; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Pull request */
+.pull-card { padding: 31px; }
+.pull-name { margin: 27px 0 19px; font: 700 58px/1 var(--sans); letter-spacing: -.06em; }
+.branch-pair { display: flex; align-items: center; gap: 16px; color: var(--mint); font: 30px var(--mono); }
+.diff {
+  margin: 27px 0 0; border: 1px solid #61e0d464; border-radius: 14px; overflow: hidden;
+  background: #081f1e; font: 26px/1.1 var(--mono);
+}
+.diff-file { padding: 13px 16px; color: var(--muted); background: #173e3a; border-bottom: 1px solid #61e0d44c; }
+.diff-line { display: block; padding: 13px 16px; white-space: nowrap; }
+.remove { color: #ffc1be; background: #58332e57; }
+.add { color: #a4f6e4; background: #225e504d; }
+.merge-strip { margin-top: 23px; min-height: 73px; color: var(--muted); }
+.merge-strip svg { color: var(--amber); }
+
+/* Review and check gates */
+.gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.gate-card { height: 303px; padding: 23px; }
+.gate-card .title { font-size: 38px; }
+.gate-card .icon { width: 55px; height: 55px; }
+.gate-card .card-name { gap: 13px; }
+.gate-rows { display: grid; gap: 12px; margin-top: 22px; }
+.gate-state { color: var(--muted); font: 23px var(--mono); }
+.gate-status { margin-top: 19px; color: var(--mint); font: 25px var(--mono); }
+.gate-links { display: block; width: 843px; height: 117px; }
+.gate-result { min-height: 117px; display: flex; align-items: center; gap: 19px; padding: 0 24px; }
+.gate-result .icon { color: var(--amber); }
+.gate-result .result-status { margin-left: auto; }
+
+/* Merge and release artifact */
+.package-stack { display: grid; gap: 38px; }
+.pipeline-card { position: relative; height: 140px; display: flex; align-items: center; gap: 20px; padding: 0 25px; }
+.pipeline-card .flag, .pipeline-card .chip { margin-left: auto; }
+.pipeline-card .label { display: block; margin-top: 4px; color: var(--muted); font: 23px var(--mono); }
+.package-link {
+  position: absolute; left: 59px; top: 140px; height: 38px; width: 3px;
+  background: var(--mint); transform-origin: top; box-shadow: 0 0 10px #61e0d46d;
+}
+.build-artifact { border-color: #61e0d4ab; background: linear-gradient(112deg, #1d574e, #0c312d 82%); }
+
+/* Staging checkout */
+.stage-stack { display: grid; gap: 20px; }
+.deploy-header { min-height: 111px; padding: 21px 24px; }
+.cart { padding: 22px 23px 25px; }
+.cart .cart-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cart .cart-title { margin: 0; font: 700 38px/1.1 var(--sans); letter-spacing: -.05em; }
+.cart-lines { display: grid; gap: 8px; }
+.cart-line {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-radius: 8px; font: 700 28px/1.2 var(--sans);
+  background: #081f1e9c;
+}
+.cart-line .amount { font: 27px var(--mono); }
+.cart-total { color: var(--mint); border: 1px solid #61e0d479; }
+.smoke { display: grid; gap: 9px; padding: 18px 22px 20px; }
+.smoke .title { font-size: 33px; margin-bottom: 5px; }
+.smoke .short-row { min-height: 52px; }
+
+/* Production monitoring */
+.release { min-height: 115px; padding: 21px 23px; }
+.live-badges { justify-items: end; }
+.monitor { padding: 23px 24px 19px; margin-top: 18px; }
+.monitor-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.monitor .title { font-size: 39px; }
+.meter-tag { font: 23px var(--mono); white-space: nowrap; }
+.alert { color: var(--red); }
+.chart { width: 100%; height: auto; margin-top: 18px; display: block; }
+.chart-grid { fill: none; stroke: #61e0d439; stroke-width: 2; }
+.chart-line { fill: none; stroke: var(--mint); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.chart-line.alert { stroke: var(--red); }
+.rollback { display: flex; align-items: center; justify-content: space-between; min-height: 106px; padding: 0 22px; margin-top: 18px; }
+.rollback .title { font-size: 39px; }
+.rollback .icon { width: 55px; height: 55px; }
+
+/* Closing path */
+.recap { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.recap-card { min-height: 159px; display: flex; align-items: center; gap: 17px; padding: 24px; }
+.recap-card .title { font-size: 42px; }
+.closing-change { margin-bottom: 23px; }
+.closing-change .card-name { gap: 12px; }
+.closing-change .title { font-size: 40px; }
+.closing-change .flag { color: var(--mint); }
+
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="14"
+        data-width="1080" data-height="1920" data-fps="30" aria-label="Staging and smoke tests">
+    
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="pr" viewBox="0 0 44 44"><path d="M11 14v16m22 0V21a9 9 0 0 0-9-9h-3m5-5-5 5 5 5"/><circle cx="11" cy="10" r="4"/><circle cx="11" cy="34" r="4"/><circle cx="33" cy="34" r="4"/></symbol>
+  <symbol id="shield" viewBox="0 0 44 44"><path d="M22 5c4 3 9 5 15 6v11c0 8-6 14-15 17C13 36 7 30 7 22V11c6-1 11-3 15-6Z"/><path d="m14 22 5 5 11-11"/></symbol>
+  <symbol id="check" viewBox="0 0 44 44"><path d="m10 22 8 8 16-17"/></symbol>
+  <symbol id="lock" viewBox="0 0 44 44"><rect x="10" y="20" width="24" height="17" rx="4"/><path d="M15 20v-6a7 7 0 1 1 14 0v6m-7 7v4"/></symbol>
+  <symbol id="unlock" viewBox="0 0 44 44"><rect x="10" y="20" width="24" height="17" rx="4"/><path d="M15 20v-6a7 7 0 0 1 13-3m-6 16v4"/></symbol>
+  <symbol id="layers" viewBox="0 0 44 44"><path d="M22 6 38 15 22 24 6 15ZM6 22l16 9 16-9M6 29l16 9 16-9"/></symbol>
+  <symbol id="branch" viewBox="0 0 44 44"><path d="M12 13v17m0-7c10 0 17-3 17-11"/><circle cx="12" cy="9" r="4"/><circle cx="12" cy="34" r="4"/><circle cx="29" cy="9" r="4"/></symbol>
+  <symbol id="box" viewBox="0 0 44 44"><path d="M22 5 37 13.5v17L22 39 7 30.5v-17ZM7 13.5 22 22l15-8.5M22 22v17M14.5 9.25l15 8.5"/></symbol>
+  <symbol id="server" viewBox="0 0 44 44"><rect x="7" y="7" width="30" height="12" rx="3"/><rect x="7" y="25" width="30" height="12" rx="3"/><path d="M13 13h2m-2 18h2m10-18h6m-6 18h6"/></symbol>
+  <symbol id="pulse" viewBox="0 0 44 44"><path d="M5 23h8l5-11 7 21 5-10h9"/></symbol>
+  <symbol id="rollback" viewBox="0 0 44 44"><path d="M13 10 6 17l7 7M6 17h19a9 9 0 0 1 0 18h-7"/></symbol>
+</defs></svg>
+
+    <div class="background" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="mast-row">
+        <div class="brand"><img src="../../../assets/arsii-logo.png" alt="ARSII"></div>
+        <div class="series">GIT / GITHUB</div>
+      </div>
+      <div class="mast-rule" aria-hidden="true"></div>
+    </header>
+    <h1 class="headline"><span>Try it</span><span class="accent">in staging.</span></h1>
+    <div class="visual">
+      
+        <div class="stage-stack">
+          <div class="card card-header deploy-header"><div class="card-name"><div class="icon"><svg width="41" height="41" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#server"/></svg></div><h2 class="title">Staging</h2></div><span class="chip">Build 42</span></div>
+          <div class="card cart">
+            <div class="cart-header"><h2 class="cart-title">Cart preview</h2><span class="flag">STAGING</span></div>
+            <div class="cart-lines">
+              <div class="cart-line">Subtotal <span class="amount">$50.00</span></div>
+              <div class="cart-line">Discount <span class="amount">−$5.00</span></div>
+              <div class="cart-line cart-total">Total <span class="amount">$45.00</span></div>
+            </div>
+          </div>
+          <div class="card smoke">
+            <div class="card-header"><h2 class="title">Smoke tests</h2><span class="flag promote">Ready to promote</span></div>
+            <div class="short-row">App loads <span class="checkmark app-pass"><svg width="25" height="25" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#check"/></svg></span></div>
+            <div class="short-row">Cart total is correct <span class="checkmark cart-pass"><svg width="25" height="25" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#check"/></svg></span></div>
+          </div>
+        </div>
+        
+    </div>
+    <div class="caption-slot">
+      <div class="caption" id="caption-1">We deploy Build 42 to staging first.</div>
+      <div class="caption" id="caption-2">A smoke test checks that the app loads.</div>
+      <div class="caption" id="caption-3">The cart total is correct.</div>
+      <div class="caption" id="caption-4">Then it’s ready to promote.</div>
+    </div>
+  </main>
+  <script src="../../../assets/gsap.min.js"></script>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { main: timeline };
+
+    function enter(selector, time, options = {}) {
+      const { x = 0, y = 19, stagger = 0 } = options;
+      gsap.set(selector, { autoAlpha: 0, x, y });
+      timeline.to(selector, { autoAlpha: 1, x: 0, y: 0, duration: .50, stagger, ease: "power3.out" }, time);
+    }
+
+    function complete(selector, time) {
+      timeline.to(selector, { autoAlpha: 1, duration: .2 }, time);
+    }
+
+    function swap(previous, next, time) {
+      timeline.to(previous, { autoAlpha: 0, duration: .15 }, time);
+      complete(next, time + .16);
+    }
+
+    function draw(selector, time, duration) {
+      const path = document.querySelector(selector);
+      const length = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: length, strokeDashoffset: length, autoAlpha: 0 });
+      timeline.to(path, { autoAlpha: 1, strokeDashoffset: 0, duration, ease: "power1.inOut" }, time);
+    }
+
+    enter(".headline .accent", .14);
+    gsap.set(".caption", { autoAlpha: 0 });
+
+        enter(".deploy-header", .55);
+        enter(".cart", 1.73);
+        enter(".cart-line", 2.18, {stagger:.16});
+        enter(".smoke", 4.48);
+        gsap.set(".app-pass, .cart-pass, .promote",{autoAlpha:0});
+        complete(".app-pass", 6.62);
+        timeline.to(".cart-total",{borderColor:"#61e0d4",duration:.28,repeat:1,yoyo:true},8.61);
+        complete(".cart-pass", 9.68);
+        complete(".promote", 11.49);
+        timeline.to(".smoke",{borderColor:"#61e0d4",duration:.32},11.54);
+        
+    timeline.set("#caption-1", { autoAlpha: 1 }, 0.6);
+    timeline.set("#caption-1", { autoAlpha: 0 }, 4.12);
+    timeline.set("#caption-2", { autoAlpha: 1 }, 4.62);
+    timeline.set("#caption-2", { autoAlpha: 0 }, 8.22);
+    timeline.set("#caption-3", { autoAlpha: 1 }, 8.63);
+    timeline.set("#caption-3", { autoAlpha: 0 }, 11.35);
+    timeline.set("#caption-4", { autoAlpha: 1 }, 11.75);
+    timeline.set("#caption-4", { autoAlpha: 0 }, 13.7);
+    timeline.set({}, {}, 14);
+
+    if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
+      const canvas = document.getElementById("main");
+      function fitPreview() {
+        const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+        document.body.style.cssText = "height:100vh;overflow:hidden;display:grid;place-items:center";
+        canvas.style.position = "absolute";
+        canvas.style.transform = "scale(" + scale + ")";
+      }
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      document.fonts.ready.then(() => timeline.repeat(-1).play());
+    }
+  </script>
+</body>
+</html>
