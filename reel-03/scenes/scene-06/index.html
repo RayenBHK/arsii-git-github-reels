@@ -86,12 +86,6 @@ body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(
 .swap { display: grid; }
 .swap > span { grid-area: 1 / 1; }
 .right { justify-items: end; }
-.caption-slot { position: absolute; top: 1482px; left: 92px; right: 145px; display: grid; justify-items: center; }
-.caption {
-  grid-area: 1 / 1; padding: 13px 21px 15px; text-align: center;
-  color: #f3fbf8; background: #061a19ed; border: 1px solid #61e0d455; border-radius: 15px;
-  font: 700 40px/1.25 var(--sans); letter-spacing: -.025em; white-space: pre-line;
-}
 .progress { height: 5px; border-radius: 99px; overflow: hidden; background: #61e0d438; }
 .progress > i {
   display: block; height: 100%; transform-origin: left; border-radius: inherit;
@@ -237,12 +231,6 @@ body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(
         </div>
         
     </div>
-    <div class="caption-slot">
-      <div class="caption" id="caption-1">One change, from pull request to
-production.</div>
-      <div class="caption" id="caption-2">Review it. Test it.
-Release it. Verify it.</div>
-    </div>
   </main>
   <script src="../../../assets/gsap.min.js"></script>
   <script>
@@ -272,7 +260,6 @@ Release it. Verify it.</div>
     }
 
     enter(".headline .accent", .14);
-    gsap.set(".caption", { autoAlpha: 0 });
 
         enter(".closing-change", .55);
         enter(".recap-card", 2.01, {stagger:.15});
@@ -282,10 +269,6 @@ Release it. Verify it.</div>
           timeline.to(selector + " .icon",{color:"#103831",backgroundColor:"#61e0d4",duration:.25},time);
         });
         
-    timeline.set("#caption-1", { autoAlpha: 1 }, 0.63);
-    timeline.set("#caption-1", { autoAlpha: 0 }, 3.83);
-    timeline.set("#caption-2", { autoAlpha: 1 }, 4.27);
-    timeline.set("#caption-2", { autoAlpha: 0 }, 7.53);
     timeline.set({}, {}, 8);
 
     if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {

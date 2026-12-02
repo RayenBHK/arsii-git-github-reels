@@ -86,12 +86,6 @@ body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(
 .swap { display: grid; }
 .swap > span { grid-area: 1 / 1; }
 .right { justify-items: end; }
-.caption-slot { position: absolute; top: 1482px; left: 92px; right: 145px; display: grid; justify-items: center; }
-.caption {
-  grid-area: 1 / 1; padding: 13px 21px 15px; text-align: center;
-  color: #f3fbf8; background: #061a19ed; border: 1px solid #61e0d455; border-radius: 15px;
-  font: 700 40px/1.25 var(--sans); letter-spacing: -.025em; white-space: pre-line;
-}
 .progress { height: 5px; border-radius: 99px; overflow: hidden; background: #61e0d438; }
 .progress > i {
   display: block; height: 100%; transform-origin: left; border-radius: inherit;
@@ -244,12 +238,6 @@ body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(
         </div>
         
     </div>
-    <div class="caption-slot">
-      <div class="caption" id="caption-1">We deploy Build 42 to staging first.</div>
-      <div class="caption" id="caption-2">A smoke test checks that the app loads.</div>
-      <div class="caption" id="caption-3">The cart total is correct.</div>
-      <div class="caption" id="caption-4">Then it’s ready to promote.</div>
-    </div>
   </main>
   <script src="../../../assets/gsap.min.js"></script>
   <script>
@@ -279,7 +267,6 @@ body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(
     }
 
     enter(".headline .accent", .14);
-    gsap.set(".caption", { autoAlpha: 0 });
 
         enter(".deploy-header", .55);
         enter(".cart", 1.73);
@@ -292,14 +279,6 @@ body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(
         complete(".promote", 11.49);
         timeline.to(".smoke",{borderColor:"#61e0d4",duration:.32},11.54);
         
-    timeline.set("#caption-1", { autoAlpha: 1 }, 0.6);
-    timeline.set("#caption-1", { autoAlpha: 0 }, 4.12);
-    timeline.set("#caption-2", { autoAlpha: 1 }, 4.62);
-    timeline.set("#caption-2", { autoAlpha: 0 }, 8.22);
-    timeline.set("#caption-3", { autoAlpha: 1 }, 8.63);
-    timeline.set("#caption-3", { autoAlpha: 0 }, 11.35);
-    timeline.set("#caption-4", { autoAlpha: 1 }, 11.75);
-    timeline.set("#caption-4", { autoAlpha: 0 }, 13.7);
     timeline.set({}, {}, 14);
 
     if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {

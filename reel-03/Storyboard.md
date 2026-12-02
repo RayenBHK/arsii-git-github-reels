@@ -13,7 +13,7 @@ The reel follows a fictional cart fix from a pull request to a production releas
 | 00:47–01:02 | Production and rollback | Production receives Build 42. A simulated error spike prompts the team to restore Build 41, the previous healthy version. |
 | 01:02–01:10 | The complete path | The complete release path lights up. A final callout recaps review, tests, release, and verification. |
 
-## Narration
+## Voiceover script
 
 ### 00:00–00:09 · The pull request
 
@@ -41,6 +41,6 @@ One change, from pull request to production. Review it. Test it. Release it. Ver
 
 ## Source and production notes
 
-The English narration is synthesized locally with Piper using the LibriTTS-R medium model. The ARSII logo and colors come from the local 2025 club charter. Captions are in the video and available in SRT format. Open a scene’s HTML for a looping visual preview. Edit the scene’s index.html directly and use the render script documented in the repository README.
+The full reel and individual scene exports are silent and caption-free. The ARSII logo and colors come from the local 2025 club charter. Open a scene’s HTML for a looping visual preview. Edit the scene’s index.html directly and use the render script documented in the repository README.
 
-[GitHub Docs on protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Piper voice model](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium) · [LibriTTS-R by Koizumi et al., CC BY 4.0](https://www.openslr.org/141/)
+[GitHub Docs on protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)

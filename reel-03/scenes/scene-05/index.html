@@ -86,12 +86,6 @@ body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(
 .swap { display: grid; }
 .swap > span { grid-area: 1 / 1; }
 .right { justify-items: end; }
-.caption-slot { position: absolute; top: 1482px; left: 92px; right: 145px; display: grid; justify-items: center; }
-.caption {
-  grid-area: 1 / 1; padding: 13px 21px 15px; text-align: center;
-  color: #f3fbf8; background: #061a19ed; border: 1px solid #61e0d455; border-radius: 15px;
-  font: 700 40px/1.25 var(--sans); letter-spacing: -.025em; white-space: pre-line;
-}
 .progress { height: 5px; border-radius: 99px; overflow: hidden; background: #61e0d438; }
 .progress > i {
   display: block; height: 100%; transform-origin: left; border-radius: inherit;
@@ -247,14 +241,6 @@ body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(
         </div>
         
     </div>
-    <div class="caption-slot">
-      <div class="caption" id="caption-1">The same build goes to production. Now
-we watch error rates.</div>
-      <div class="caption" id="caption-2">If the release causes errors, the team
-can roll back.</div>
-      <div class="caption" id="caption-3">Here, they restore Build 41, the last
-healthy version.</div>
-    </div>
   </main>
   <script src="../../../assets/gsap.min.js"></script>
   <script>
@@ -284,7 +270,6 @@ healthy version.</div>
     }
 
     enter(".headline .accent", .14);
-    gsap.set(".caption", { autoAlpha: 0 });
 
         enter(".release", .50);
         enter(".monitor", 1.74);
@@ -298,12 +283,6 @@ healthy version.</div>
         swap(".meter-spike", ".meter-good", 11.71);
         timeline.to(".rollback",{borderColor:"#61e0d4",duration:.33},10.2);
         
-    timeline.set("#caption-1", { autoAlpha: 1 }, 0.64);
-    timeline.set("#caption-1", { autoAlpha: 0 }, 4.85);
-    timeline.set("#caption-2", { autoAlpha: 1 }, 5.17);
-    timeline.set("#caption-2", { autoAlpha: 0 }, 9.22);
-    timeline.set("#caption-3", { autoAlpha: 1 }, 9.63);
-    timeline.set("#caption-3", { autoAlpha: 0 }, 14.22);
     timeline.set({}, {}, 15);
 
     if (new URLSearchParams(location.search).has("play") || location.protocol === "file:") {
