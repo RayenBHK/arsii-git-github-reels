@@ -1,0 +1,12 @@
+[
+  {"id":"01","duration":6,"cues":[{"start":0.40,"end":5.75,"text":"You fixed the cart total. You also edited your notes. Both changes are in your working directory."}]},
+  {"id":"02","duration":12,"cues":[{"start":0.60,"end":5.15,"text":"With git add, you choose what goes into your next commit."},{"start":5.54,"end":11.55,"text":"Here, we stage the cart fix and leave the notes for later."}]},
+  {"id":"03","duration":8,"cues":[{"start":0.48,"end":3.90,"text":"Git commit saves the selected change in your local history."},{"start":4.22,"end":7.65,"text":"Right now, that commit is still on your laptop."}]},
+  {"id":"04","duration":12,"cues":[{"start":0.40,"end":3.65,"text":"Before we edited the cart, we branched off main."},{"start":3.88,"end":7.12,"text":"Think of a branch as a label that points to a commit."},{"start":7.35,"end":11.75,"text":"Our new commit advances the feature branch, while main stays where it was."}]},
+  {"id":"05","duration":7,"cues":[{"start":0.58,"end":3.65,"text":"GitHub hosts the shared repository."},{"start":3.92,"end":6.63,"text":"Our new commit is ready to send there."}]},
+  {"id":"06","duration":11,"cues":[{"start":0.55,"end":6.25,"text":"Git push sends the commit to GitHub and publishes the feature branch."},{"start":6.75,"end":10.28,"text":"Now the team can see the fix."}]},
+  {"id":"07","duration":10,"cues":[{"start":0.5,"end":5.15,"text":"A pull request asks the team to review the fix and merge it into main."},{"start":5.45,"end":9.76,"text":"The feature branch is the source, and main is the destination."}]},
+  {"id":"08","duration":10,"cues":[{"start":0.55,"end":5.15,"text":"When the pull request merges, the fix becomes part of main."},{"start":5.63,"end":9.63,"text":"This is where the two tracks come together."}]},
+  {"id":"09","duration":5,"cues":[{"start":0.45,"end":4.67,"text":"A teammate pulls the latest main and gets the fix."}]},
+  {"id":"10","duration":4,"cues":[{"start":0.72,"end":3.77,"text":"So what happens after git push?"}]}
+]

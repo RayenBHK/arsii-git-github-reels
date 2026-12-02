@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -lt 2 || $# -gt 3 || ! "$1" =~ ^0[1-3]$ || ! "$2" =~ ^0[1-6]$ ]]; then
+if [[ $# -lt 2 || $# -gt 3 || ! "$1" =~ ^0[0-3]$ || ! "$2" =~ ^(0[1-9]|10)$ ]]; then
   echo "Usage: bash scripts/render-scene.sh REEL SCENE [OUTPUT.mp4]" >&2
   exit 2
 fi
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 scene="$repo/reel-$1/scenes/scene-$2"
+if [[ ! -f "$scene/index.html" ]]; then
+  echo "Scene $2 was not found for Reel $1." >&2
+  exit 2
+fi
 output="${3:-$repo/renders/reel-$1-scene-$2.mp4}"
 [[ "$output" = /* ]] || output="$PWD/$output"
 mkdir -p "$(dirname "$output")"

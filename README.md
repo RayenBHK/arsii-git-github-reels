@@ -1,14 +1,15 @@
 # ARSII Git & GitHub reels
 
-This repository holds the editable HTML and exported MP4s for all three reels. Each reel has six scenes.
+This repository holds the editable HTML and exported MP4s for Reel 0 and the three follow-up reels. Reel 0 has ten scenes. Reels 1–3 have six each.
 
 | Folder | Contents |
 | --- | --- |
 | `assets/` | Shared ARSII logo, fonts, font licenses, and GSAP |
-| `reel-01/`, `reel-02/`, `reel-03/` | The individual reels and their storyboards |
+| `reel-00/`, `reel-01/`, `reel-02/`, `reel-03/` | The individual reels and their storyboards |
 | `reel-*/scenes/scene-*/` | Editable `index.html`, render settings, and any assets specific to that scene |
 | `reel-*/videos/` | The full MP4 for each reel |
-| `reel-*/videos/scenes/` | The 18 individual scene MP4s |
+| `reel-*/videos/scenes/` | The 28 individual scene MP4s |
+| `reel-00/Voiceover-Script.md` | Timed narration script for the silent Reel 0 cut |
 | `reel-02/examples/` | The `ci.yml` example shown in Reel 2 |
 | `reel-03/media/` | Reel 3’s English narration mix, captions, cover, and voice credits |
 
@@ -29,7 +30,7 @@ bash scripts/render-scene.sh 03 04
 
 The preview MP4 goes to `renders/`. Once it looks right, copy it over the corresponding scene export under `reel-03/videos/scenes/`. If the renderer needs help finding Chrome, set `HYPERFRAMES_BROWSER_PATH` to the browser’s executable path when running the command.
 
-The initial full-reel MP4s for Reels 1 and 2 are silent. Reel 3’s full MP4 includes captions and English narration. Its individual scene exports include the on-screen captions. When updating the full Reel 3 cut, use the narration mix under `reel-03/media/` and preserve the scene timings, or retime the narration and captions if a scene’s duration changes.
+The full-reel MP4s for Reels 0, 1, and 2 are silent. Reel 0 has a timed script for recording its narration. Reel 3’s full MP4 includes captions and English narration. Its individual scene exports include the on-screen captions. When updating the full Reel 3 cut, use the narration mix under `reel-03/media/` and preserve the scene timings, or retime the narration and captions if a scene’s duration changes.
 
 ## Put the project on GitHub
 
