@@ -15,29 +15,7 @@ The reel follows a fictional cart fix from a pull request to a production releas
 
 ## Voiceover script
 
-### 00:00–00:09 · The pull request
-
-Your pull request is open. What has to happen before users see your change?
-
-### 00:09–00:22 · Review and required checks
-
-A teammate reviews the diff while CI builds the app. Then the automated tests run. Branch protection can require review and passing checks before merge.
-
-### 00:22–00:33 · Merge and package
-
-Once both are green, we merge into main. The release pipeline packages the app as Build 42.
-
-### 00:33–00:47 · Staging and smoke tests
-
-We deploy Build 42 to staging first. A smoke test checks that the app loads. The cart total is correct. Then it’s ready to promote.
-
-### 00:47–01:02 · Production and rollback
-
-The same build goes to production. Now we watch error rates. If the release causes errors, the team can roll back. Here, they restore Build 41, the last healthy version.
-
-### 01:02–01:10 · The complete path
-
-One change, from pull request to production. Review it. Test it. Release it. Verify it.
+Use [Voiceover-Script.md](Voiceover-Script.md) to record narration.
 
 ## Source and production notes
 
