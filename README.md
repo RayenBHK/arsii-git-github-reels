@@ -9,7 +9,7 @@ This repository holds the editable HTML and exported MP4s for Reel 0 and the thr
 | `reel-*/scenes/scene-*/` | Editable `index.html`, render settings, and any assets specific to that scene |
 | `reel-*/videos/` | The full MP4 for each reel |
 | `reel-*/videos/scenes/` | The 28 individual scene MP4s |
-| `reel-00/Voiceover-Script.md` | Timed narration script for the silent Reel 0 cut |
+| `reel-*/Voiceover-Script.md` | Timed recording scripts for all four reels |
 | `reel-02/examples/` | The `ci.yml` example shown in Reel 2 |
 | `reel-03/media/` | Reel 3’s cover image |
 
@@ -30,7 +30,7 @@ bash scripts/render-scene.sh 03 04
 
 The preview MP4 goes to `renders/`. Once it looks right, copy it over the corresponding scene export under `reel-03/videos/scenes/`. If the renderer needs help finding Chrome, set `HYPERFRAMES_BROWSER_PATH` to the browser’s executable path when running the command.
 
-The full-reel MP4s are silent. Reel 0 and Reel 3 include timed voiceover scripts.
+The full-reel MP4s are silent. Each reel has a voiceover script timed to its full MP4.
 
 ## Put the project on GitHub
 
